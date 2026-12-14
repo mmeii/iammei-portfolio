@@ -1,20 +1,22 @@
 # iammei-portfolio
 
-This repository now contains the source for the IAMMEI portfolio built with React and Vite.  
+This repository now contains the source for the IAMMEI portfolio built with [Astro](https://astro.build), rendered on demand (SSR).
 
 ## Getting Started
 
 ```bash
 npm install
-npm run dev   # start local dev server
-npm run build # create production bundle in dist/
+npm run dev     # start local dev server
+npm run build   # create production build in dist/
+npm run preview # run the production build locally
 ```
 
 The static assets (images, favicon, and `_redirects`) live in `public/` so they are copied directly into the production build.
+The profile picture is loaded from the GitHub avatar at `github.com/mmeii.png`, so it follows GitHub.
 
 ## Deployment
 
-The site is hosted on Cloudflare Workers (static assets) at https://iammei.com, configured in `wrangler.jsonc`.
+The site is hosted on Cloudflare Workers at https://iammei.com, configured in `wrangler.jsonc`.
 GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`, using the
 repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. To deploy by hand: `npm run deploy`.
 

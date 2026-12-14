@@ -1,0 +1,45 @@
+<header class="container">
+  <nav class="navbar navbar-expand-sm navbar-light bg-light w-100" aria-label="Primary navigation">
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav mr-auto mt-1 mt-lg-0">
+        <a class="nav-link" href="#intro">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#portfolio">Portfolio</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+      <button type="button" class="btn btn-sm theme-toggle" id="themeToggle" aria-pressed="false">
+        <i class="fas fa-moon" aria-hidden="true"></i> Dark mode
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById('themeToggle')!;
+
+  const render = () => {
+    const dark = root.dataset.theme === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    button.innerHTML = `<i class="fas fa-${dark ? 'sun' : 'moon'}" aria-hidden="true"></i> ${dark ? 'Light' : 'Dark'} mode`;
+  };
+
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    render();
+  });
+
+  render();
+</script>
