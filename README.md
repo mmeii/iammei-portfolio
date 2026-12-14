@@ -29,7 +29,7 @@ A few sentences.
 ```
 
 To add a picture, put the file in `public/` and write `![what it shows](/file-name.jpg)` in the card.
-The newest `now` card is shown double width.
+The newest `now` card is pinned first and shown double width.
 
 ## Deployment
 
