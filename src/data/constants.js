@@ -11,3 +11,12 @@ export const WISHES = [
   'May you find money in an old pocket',
   'May a friendly dog say hello',
 ];
+
+// What the avatar says, one line per hover or tap. Edit freely.
+export const SAYINGS = [
+  'Tiramisu? Yes, please.',
+  'Is it matcha o’clock yet?',
+  'Doxiepoos are the best. I don’t make the rules.',
+  'There is always room for dessert.',
+  'Hi! Thanks for stopping by.',
+];

@@ -1,0 +1,62 @@
+// Hand-drawn stickers thrown by the footer button. Each is a 48x48 SVG.
+// The shapes are drawn twice: first with a thick white stroke for the sticker
+// outline, then normally on top. Small details go in the second argument.
+const art = (shapes, details = '') =>
+  `<svg viewBox="-4 -4 56 56" aria-hidden="true"><g stroke="#fff" stroke-width="7" stroke-linejoin="round">${shapes}</g>${shapes}${details}</svg>`;
+
+const curls = (color, points) => points.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`).join('');
+
+// The heart and flower are in every burst.
+export const ALWAYS = [
+  art('<path d="M24 42C10 33 4 25 4 17a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 8-6 16-20 25z" fill="#ffc9c0"/>'),
+  art(
+    [0, 72, 144, 216, 288].map((angle) => `<circle cx="24" cy="13" r="9" fill="#c9d8ff" transform="rotate(${angle} 24 24)"/>`).join(''),
+    '<circle cx="24" cy="24" r="7" fill="#faad15"/>',
+  ),
+];
+
+// A different mix of these joins them each time.
+export const STICKERS = {
+  tiramisu: art(
+    '<path d="M5 17L30 8l13 9v22H5z" fill="#f7e2b4"/><path d="M5 17L30 8l13 9z" fill="#6b3f24"/>',
+    '<path d="M5 23h38v5H5zM5 33h38v4H5z" fill="#a9693a"/><path d="M5 17h38v3H5z" fill="#4f2d1a"/>',
+  ),
+  matcha: art(
+    '<path d="M10 14h28l-4 30H14z" fill="#9bc267"/><path d="M27 14l6-12 4 2-5 11z" fill="#faad15"/>',
+    '<path d="M10 14h28l-1 8c-6-3-10 3-14 1s-8-2-12 0z" fill="#fff6dd"/><path d="M19 30q2 2 4 0M27 30q2 2 4 0M22 35q3 3 6 0" fill="none" stroke="#2f4a1d" stroke-width="2" stroke-linecap="round"/>',
+  ),
+  doxiepoo: art(
+    curls('#8a5230', [[9, 20, 7], [8, 29, 7], [11, 36, 6], [39, 20, 7], [40, 29, 7], [37, 36, 6]]) +
+      curls('#b5763f', [[24, 24, 15], [17, 13, 6], [24, 10, 7], [31, 13, 6]]),
+    '<ellipse cx="24" cy="32" rx="10" ry="8" fill="#e8c393"/><path d="M22 37h4v4a2 2 0 0 1-4 0z" fill="#ff8f8f"/><circle cx="18" cy="23" r="2.6" fill="#1f1a17"/><circle cx="30" cy="23" r="2.6" fill="#1f1a17"/><ellipse cx="24" cy="29" rx="4" ry="3" fill="#1f1a17"/><path d="M19 35q5 4 10 0" fill="none" stroke="#1f1a17" stroke-width="1.6" stroke-linecap="round"/>',
+  ),
+  longdog: art(
+    '<rect x="9" y="22" width="30" height="14" rx="7" fill="#b5763f"/><path d="M11 32h5v10h-5zM32 32h5v10h-5z" fill="#b5763f"/>' +
+      curls('#b5763f', [[36, 17, 9], [8, 22, 4], [6, 17, 3]]),
+    curls('#8a5230', [[31, 14, 4], [30, 20, 4.5], [31, 25, 4]]) +
+      '<ellipse cx="43" cy="19" rx="4" ry="3.5" fill="#e8c393"/><circle cx="45.5" cy="18" r="2" fill="#1f1a17"/><circle cx="38" cy="15" r="1.8" fill="#1f1a17"/>',
+  ),
+  cupcake: art(
+    '<path d="M11 26h26l-4 17H15z" fill="#c9d8ff"/><path d="M9 27c-2-8 5-9 7-10 0-6 4-9 8-9s8 3 8 9c2 1 9 2 7 10z" fill="#ffb3c4"/><circle cx="24" cy="8" r="4" fill="#e8434f"/>',
+    '<path d="M18 29v12M24 29v13M30 29v12" stroke="#8da6e8" stroke-width="2"/>',
+  ),
+  donut: art(
+    '<path d="M24 5a19 19 0 1 0 0 38 19 19 0 0 0 0-38zm0 13a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" fill="#e0a458" fill-rule="evenodd"/>',
+    '<path d="M24 8a16 16 0 0 1 16 16c-3 6-6 0-9 5s-6 8-10 5-5 2-9-3-4-6-4-7A16 16 0 0 1 24 8zm0 10a6 6 0 1 0 0 12 6 6 0 0 0 0-12z" fill="#ff9fbd" fill-rule="evenodd"/><path d="M16 15l3 2M31 13l-2 3M35 24h-4M14 26l3-2M25 36l1-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  ),
+  icecream: art(
+    '<path d="M14 24h20L24 46z" fill="#e0a458"/><circle cx="24" cy="24" r="11" fill="#9bc267"/><circle cx="24" cy="12" r="9" fill="#ffc9c0"/>',
+    '<path d="M18 30l10 8M30 30l-10 8" stroke="#b97f38" stroke-width="1.6"/>',
+  ),
+  macaron: art(
+    '<path d="M7 22c0-18 34-18 34 0z" fill="#c9a6ee"/><rect x="8" y="21" width="32" height="8" rx="4" fill="#fff1cf"/><path d="M7 28c0 16 34 16 34 0z" fill="#c9a6ee"/>',
+  ),
+  shortcake: art(
+    '<path d="M5 22l26-9 12 9v20H5z" fill="#ffe9b8"/><path d="M5 22l26-9 12 9z" fill="#fff"/><path d="M25 14c-6-8 2-11 5-7 4-4 12 1 3 9z" fill="#e8434f"/>',
+    '<path d="M5 29h38v5H5z" fill="#fff"/><path d="M5 31h38v2H5z" fill="#e8434f"/>',
+  ),
+  boba: art(
+    '<path d="M11 14h26l-3 30H14z" fill="#d9a878"/><rect x="9" y="10" width="30" height="5" rx="2" fill="#ffc9c0"/><path d="M25 10l4-10 5 2-4 9z" fill="#c9a6ee"/>',
+    curls('#3b2418', [[18, 39, 2.6], [24, 40, 2.6], [30, 39, 2.6], [21, 34, 2.6], [27, 34, 2.6]]),
+  ),
+};

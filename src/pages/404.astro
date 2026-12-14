@@ -1,10 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { STICKERS } from '../data/stickers';
 ---
 
 <Layout title="IAMMEI | Page not found">
-  <main>
-    <h1>Page not found.</h1>
-    <p><a href="/">Back home</a></p>
+  <main class="lost">
+    <Fragment set:html={STICKERS.doxiepoo} />
+    <h1>You've wandered off.</h1>
+    <p>This puppy sniffed everywhere and couldn't find that page.</p>
+    <a class="sticker" href="/">Take me home</a>
   </main>
 </Layout>

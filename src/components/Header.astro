@@ -1,5 +1,8 @@
 <header class="intro">
-  <img src="https://github.com/mmeii.png?size=240" alt="Mei's avatar" width="112" height="112" />
+  <button type="button" class="avatar" id="avatar">
+    <img src="https://github.com/mmeii.png?size=240" alt="Mei's avatar" width="112" height="112" />
+    <span class="bubble" aria-live="polite"></span>
+  </button>
   <div>
     <h1>Hi, I'm Mei</h1>
     <p>Welcome to my corner of the internet.</p>
@@ -8,6 +11,32 @@
 </header>
 
 <script>
+  import { SAYINGS } from '../data/constants';
+
+  // The avatar talks: a new line on each hover or tap.
+  const avatar = document.getElementById('avatar')!;
+  const bubble = avatar.querySelector('.bubble')!;
+  let line = 0;
+
+  const speak = () => {
+    bubble.textContent = SAYINGS[line];
+    line = (line + 1) % SAYINGS.length;
+    avatar.classList.add('is-talking');
+  };
+  const hush = () => avatar.classList.remove('is-talking');
+
+  avatar.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') speak();
+  });
+  avatar.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') hush();
+  });
+  avatar.addEventListener('click', speak);
+  avatar.addEventListener('blur', hush);
+  avatar.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hush();
+  });
+
   const root = document.documentElement;
   const button = document.getElementById('themeToggle')!;
 

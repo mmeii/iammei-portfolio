@@ -31,6 +31,11 @@ A few sentences.
 To add a picture, put the file in `public/` and write `![what it shows](/file-name.jpg)` in the card.
 The newest `now` card is pinned first and shown double width.
 
+## Making it yours
+
+- Button wishes and avatar lines: `src/data/constants.js`
+- Stickers thrown by the button: `src/data/stickers.js`
+
 ## Deployment
 
 The site is hosted on Cloudflare Workers at https://iammei.com, configured in `wrangler.jsonc`.

@@ -99,11 +99,62 @@ img {
   margin-bottom: 48px;
 }
 
+.avatar {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
 .intro img {
+  display: block;
   border: 4px solid #fff;
   border-radius: 50%;
   box-shadow: 4px 4px 0 var(--shadow);
   transform: rotate(-4deg);
+}
+
+/* Speech bubble, hanging below the avatar so it is never cut off at the top. */
+.bubble {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: 230px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: #fff;
+  color: #1f1a17;
+  box-shadow: 0 6px 16px rgba(60, 40, 20, 0.22);
+  font: 700 0.95rem/1.4 'DM Sans', system-ui, sans-serif;
+  text-align: left;
+  opacity: 0;
+  scale: 0.8;
+  transform-origin: top left;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    scale 0.15s ease;
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 44px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  rotate: 45deg;
+}
+
+.avatar.is-talking .bubble {
+  opacity: 1;
+  scale: 1;
 }
 
 .intro p {
@@ -311,8 +362,8 @@ footer nav {
   z-index: 10;
   pointer-events: none;
   will-change: transform, opacity;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
 }
 
 .burst svg {
@@ -321,8 +372,8 @@ footer nav {
 }
 
 img.burst {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border: 2px solid #fff;
   border-radius: 50%;
   box-shadow: 2px 2px 0 var(--shadow);
@@ -345,7 +396,35 @@ img.burst {
   }
 }
 
+/* Page not found */
+.lost {
+  text-align: center;
+}
+
+.lost svg {
+  width: 180px;
+  height: 180px;
+  filter: drop-shadow(4px 4px 0 var(--shadow));
+}
+
+.lost p {
+  margin: 12px 0 32px;
+  color: var(--muted);
+}
+
+a.sticker {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .bubble {
+    transition: none;
+  }
+
   .card {
     transition: none;
   }

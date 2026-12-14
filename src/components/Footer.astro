@@ -10,33 +10,35 @@
 
 <script>
   import { WISHES } from '../data/constants';
+  import { ALWAYS, STICKERS } from '../data/stickers';
 
   const button = document.getElementById('luck')!;
   const label = button.querySelector('span')!;
   let next = 0;
 
-  // Drawn shapes in the card colors, with the same white outline as the avatar.
-  const shape = (color: string, body: string) =>
-    `<svg viewBox="0 0 48 48" fill="var(--${color})" stroke="#fff" stroke-width="4" stroke-linejoin="round">${body}</svg>`;
-  const petals = [0, 72, 144, 216, 288]
-    .map((angle) => `<circle cx="24" cy="13" r="9" transform="rotate(${angle} 24 24)"/>`)
-    .join('');
-  const stickers = [
-    'https://github.com/mmeii.png?size=96',
-    shape('now', '<path d="M24 4l6 13 14 2-10 10 3 15-13-8-13 8 3-15L4 19l14-2z"/>'),
-    shape('find', '<path d="M24 42C10 33 4 25 4 17a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 8-6 16-20 25z"/>'),
-    shape('toy', `${petals}<circle cx="24" cy="24" r="7" style="fill: var(--now)"/>`),
-    shape('note', '<path d="M24 3c2 13 8 19 21 21-13 2-19 8-21 21-2-13-8-19-21-21 13-2 19-8 21-21z"/>'),
-  ];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const random = (min: number, max: number) => min + Math.random() * (max - min);
 
-  // Fetch the avatar ahead of time so it doesn't pop in halfway through the first burst.
-  new Image().src = stickers[0];
+  const AVATAR = 'https://github.com/mmeii.png?size=96';
+  const pool = [AVATAR, ...Object.values(STICKERS)];
+
+  // Fetch the avatar ahead of time so it doesn't pop in halfway through a burst.
+  new Image().src = AVATAR;
+
+  // Each burst uses five kinds, starting with ones the last burst left out.
+  let previous: string[] = [];
+  const shuffle = (list: string[]) =>
+    list.map((item) => [Math.random(), item] as const).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const pick = () => {
+    const fresh = shuffle(pool.filter((item) => !previous.includes(item)));
+    previous = [...fresh, ...shuffle(previous)].slice(0, 5);
+    return previous;
+  };
 
   // Throws a handful of stickers up from the button; each removes itself when done.
   const burst = () => {
     const { left, top, width } = button.getBoundingClientRect();
+    const stickers = [...ALWAYS, ...pick()];
 
     for (let i = 0; i < 18; i++) {
       const item = stickers[i % stickers.length];
