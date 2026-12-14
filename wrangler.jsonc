@@ -1,8 +1,0 @@
-// Cloudflare Workers config: the Astro adapter renders pages in the Worker and serves
-// the files from dist/client/ as static assets. The build fills in the entrypoint.
-// Deployed by .github/workflows/deploy.yml on every push to main.
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "iammei-portfolio",
-  "compatibility_date": "2026-12-08"
-}

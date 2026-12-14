@@ -10,3 +10,8 @@ pnpm-debug.log*
 dist
 .wrangler/
 .astro/
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/

@@ -47,7 +47,7 @@ The newest `now` card is pinned first and shown double width.
 
 ## Deployment
 
-The site is hosted on Cloudflare Workers at https://iammei.com, configured in `wrangler.jsonc`.
+The site is hosted on Cloudflare Workers at https://iammei.com, configured in `cloudflare.config.ts`.
 GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`, using the
 repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. To deploy by hand: `npm run deploy`.
 

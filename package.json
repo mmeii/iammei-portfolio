@@ -7,18 +7,22 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "npm run build && wrangler deploy",
-    "card": "node scripts/new-card.js"
+    "deploy": "cf deploy",
+    "card": "node scripts/new-card.js",
+    "generate-types": "cf workers types"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.1.0",
     "sharp": "^0.35.6",
-    "wrangler": "^4.173.1"
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "astro": "^7.5.1"
   },
   "engines": {
     "node": ">=26"
   }
 }
+
