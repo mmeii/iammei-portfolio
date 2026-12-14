@@ -31,6 +31,9 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const random = (min: number, max: number) => min + Math.random() * (max - min);
 
+  // Fetch the avatar ahead of time so it doesn't pop in halfway through the first burst.
+  new Image().src = stickers[0];
+
   // Throws a handful of stickers up from the button; each removes itself when done.
   const burst = () => {
     const { left, top, width } = button.getBoundingClientRect();
@@ -50,18 +53,26 @@
       sticker.style.top = `${top}px`;
       document.body.append(sticker);
 
-      const x = random(-160, 100);
-      const y = random(-200, -60);
-      const spin = random(-45, 45);
+      const reach = random(-190, 120);
+      const height = random(90, 200);
+      const spin = random(-120, 120);
 
-      sticker.animate(
-        [
-          { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 1 },
-          { transform: `translate(calc(-50% + ${x}px), ${y}px) rotate(${spin}deg)`, opacity: 1, offset: 0.6 },
-          { transform: `translate(calc(-50% + ${x * 1.2}px), ${y + 60}px) rotate(${spin * 2}deg)`, opacity: 0 },
-        ],
-        { duration: random(800, 1200), easing: 'ease-out', fill: 'forwards' },
-      ).onfinish = () => sticker.remove();
+      // One continuous arc, sampled finely so speed never jumps between keyframes.
+      // Each sticker peaks 55% of the way through, then starts to fall.
+      const frames = Array.from({ length: 31 }, (_, step) => {
+        const t = step / 30;
+        const u = t / 0.55;
+        const x = reach * t;
+        const y = height * (u * u - 2 * u);
+        const scale = Math.min(1, 0.4 + t * 5);
+        return {
+          transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${spin * t}deg) scale(${scale})`,
+          opacity: Math.min(1, (1 - t) / 0.35),
+        };
+      });
+
+      sticker.animate(frames, { duration: random(1000, 1300), easing: 'linear', fill: 'forwards' }).onfinish = () =>
+        sticker.remove();
     }
   };
 
