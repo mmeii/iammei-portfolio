@@ -184,7 +184,8 @@ section {
     margin-bottom: 20px;
     color: var(--color-contact-bg);
 }
-\n#about .subtitle {
+
+#about .subtitle {
     color: #F2EBEC;
 }
 
