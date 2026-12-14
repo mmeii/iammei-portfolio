@@ -28,6 +28,9 @@ date: 2026-12-14
 A few sentences.
 ```
 
+To add a picture, put the file in `public/` and write `![what it shows](/file-name.jpg)` in the card.
+The newest `now` card is shown double width.
+
 ## Deployment
 
 The site is hosted on Cloudflare Workers at https://iammei.com, configured in `wrangler.jsonc`.

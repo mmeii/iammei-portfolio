@@ -4,4 +4,6 @@ type: photo
 date: 2026-12-10
 ---
 
-Placeholder: put an image in `public/` and add it here.
+![Placeholder picture](/photo-placeholder.svg)
+
+Placeholder: swap in your own photo.

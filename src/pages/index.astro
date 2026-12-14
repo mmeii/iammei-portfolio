@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
 
 const cards = (await getCollection('cards')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const featured = cards.find((card) => card.data.type === 'now');
 ---
 
 <Layout>
@@ -13,7 +14,7 @@ const cards = (await getCollection('cards')).sort((a, b) => b.data.date.getTime(
 
   <main>
     <ul class="board">
-      {cards.map((card) => <Card card={card} />)}
+      {cards.map((card) => <Card card={card} featured={card === featured} />)}
     </ul>
   </main>
 

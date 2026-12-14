@@ -27,18 +27,14 @@
 body {
   max-width: 960px;
   margin: 0 auto;
-  padding: clamp(48px, 12vh, 128px) 24px 40px;
+  padding: 48px 24px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  justify-content: center;
   font: 400 1.0625rem/1.6 'DM Sans', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
-}
-
-/* Fills spare height so the footer sits at the bottom of tall windows. */
-main {
-  flex: 1;
 }
 
 h1,
@@ -128,6 +124,8 @@ button.sticker:active {
 
 .board {
   display: grid;
+  grid-auto-flow: dense;
+  align-items: start;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 28px;
   margin: 0;
@@ -136,6 +134,7 @@ button.sticker:active {
 }
 
 .card {
+  background: color-mix(in srgb, var(--tone) 40%, var(--surface));
   border-radius: 18px;
   padding: 20px;
   overflow-wrap: anywhere;
@@ -169,33 +168,59 @@ button.sticker:active {
   color: var(--muted);
 }
 
-/* Type labels keep dark text because their fills are light in both themes. */
+/* Each type has one tone, used to tint its card. */
+.card-now {
+  --tone: var(--now);
+}
+
+.card-note {
+  --tone: var(--note);
+}
+
+.card-toy {
+  --tone: var(--toy);
+}
+
+.card-find {
+  --tone: var(--find);
+}
+
+.card-photo {
+  --tone: var(--photo);
+}
+
+[data-theme='dark'] .card {
+  background: color-mix(in srgb, var(--tone) 18%, var(--surface));
+}
+
 .card-type {
   padding: 2px 12px;
   border-radius: 999px;
+  background: #fff;
   color: #1f1a17;
   font-weight: 700;
   text-transform: capitalize;
 }
 
-.card-now .card-type {
-  background: var(--now);
+[data-theme='dark'] .card-type {
+  background: var(--tone);
 }
 
-.card-note .card-type {
-  background: var(--note);
+/* 3. the newest "now" card is wider, and photos fill their card */
+.card img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
 }
 
-.card-toy .card-type {
-  background: var(--toy);
-}
+@media (min-width: 620px) {
+  .card-featured {
+    grid-column: span 2;
+  }
 
-.card-find .card-type {
-  background: var(--find);
-}
-
-.card-photo .card-type {
-  background: var(--photo);
+  .card-featured h2 {
+    font-size: 1.8rem;
+  }
 }
 
 footer {
