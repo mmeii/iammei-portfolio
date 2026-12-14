@@ -1,4 +1,4 @@
-# Portfolio
+# iammei-portfolio
 
 This repository now contains the source for the IAMMEI portfolio built with React and Vite.  
 
@@ -18,7 +18,7 @@ The site is hosted on Cloudflare Workers (static assets) at https://iammei.com, 
 GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`, using the
 repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. To deploy by hand: `npm run deploy`.
 
-`public/_redirects` forwards old project demo paths (`iammei.com/<repo>/`) to their GitHub Pages copies at `mmeii.github.io/<repo>/`.
+`public/_redirects` forwards old project demo paths (`iammei.com/<repo>/`) to their GitHub Pages copies at `mmeii.github.io/<repo>/` (those are separate project repos; this repo is no longer served by GitHub Pages).
 
 ## License
 
