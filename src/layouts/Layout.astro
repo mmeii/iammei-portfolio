@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
 
-const { title = 'IAMMEI | Mei' } = Astro.props;
+const { title = "Mei's corner of the internet", noindex = false } = Astro.props;
 const description = "Mei's corner of the internet: notes, experiments and finds.";
+// One address per page, whichever host or protocol it was reached on. Error pages get none.
+const canonical = noindex ? null : new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -11,6 +13,8 @@ const description = "Mei's corner of the internet: notes, experiments and finds.
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
 
     <!-- Preview card shown when the site is shared in a chat or post. -->
     <meta property="og:type" content="website" />
@@ -23,7 +27,7 @@ const description = "Mei's corner of the internet: notes, experiments and finds.
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
 
-    <link rel="icon" type="image/png" href="https://github.com/mmeii.png?size=64" />
+    <link rel="icon" type="image/png" href="/icon.png" />
 
     <!-- Set the theme before the first paint so dark mode does not flash light. -->
     <script is:inline>
