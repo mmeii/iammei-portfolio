@@ -38,6 +38,7 @@ h2 {
   margin: 0;
   font-family: 'Fraunces', Georgia, serif;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 h1 {
