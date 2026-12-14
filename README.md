@@ -14,6 +14,20 @@ npm run preview # run the production build locally
 The static assets (favicon and `_redirects`) live in `public/` so they are copied directly into the production build.
 The profile picture is loaded from the GitHub avatar at `github.com/mmeii.png`, so it follows GitHub.
 
+## Adding a card
+
+The home page is a board of cards, newest first. Add a Markdown file to `src/content/cards/`:
+
+```md
+---
+title: Something I figured out
+type: note   # now, note, toy, find or photo
+date: 2026-12-14
+---
+
+A few sentences.
+```
+
 ## Deployment
 
 The site is hosted on Cloudflare Workers at https://iammei.com, configured in `wrangler.jsonc`.

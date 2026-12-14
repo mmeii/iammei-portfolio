@@ -1,0 +1,24 @@
+---
+import { ADJECTIVES } from '../data/constants';
+---
+
+<footer>
+  <nav aria-label="Elsewhere">
+    <a href="https://github.com/mmeii" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/mengmei-tu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </nav>
+  <button type="button" class="sticker" id="day" title="Get another one">Have a {ADJECTIVES[0]} day</button>
+</footer>
+
+<script>
+  import { ADJECTIVES } from '../data/constants';
+
+  const button = document.getElementById('day')!;
+  let index = 0;
+
+  button.addEventListener('click', () => {
+    index = (index + 1) % ADJECTIVES.length;
+    const word = ADJECTIVES[index];
+    button.textContent = `Have ${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word} day`;
+  });
+</script>

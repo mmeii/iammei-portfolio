@@ -1,42 +1,21 @@
 ---
-import Greeting from '../components/Greeting.astro';
+import { getCollection } from 'astro:content';
+import Card from '../components/Card.astro';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
+
+const cards = (await getCollection('cards')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
 <Layout>
   <Header />
 
   <main>
-    <section id="intro" class="container">
-      <div class="row">
-        <div class="col-12 col-md-6 text-center">
-          <img src="https://github.com/mmeii.png?size=500" alt="Mengmei Tu's GitHub avatar" class="img-fluid" />
-        </div>
-
-        <div class="col-12 col-md-6" id="introLines">
-          <h4 class="subtitle">Hello friends, I'm</h4>
-          <h1>
-            Meng<span id="mei">mei</span> Tu
-          </h1>
-          <h4 class="subtitle">Full Stack Web Developer</h4>
-        </div>
-      </div>
-    </section>
-
-    <Greeting />
-
-    <section id="contact">
-      <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/mengmei-tu/" aria-label="LinkedIn profile">
-        <i class="fab fa-linkedin" aria-hidden="true"></i>
-        <span class="sr-only">LinkedIn</span>
-      </a>
-      <a target="_blank" rel="noopener noreferrer" href="https://github.com/mmeii" aria-label="GitHub profile">
-        <i class="fab fa-github" aria-hidden="true"></i>
-        <span class="sr-only">GitHub</span>
-      </a>
-    </section>
+    <ul class="board">
+      {cards.map((card) => <Card card={card} />)}
+    </ul>
   </main>
 
-  <footer>Copyright &copy; Mengmei Tu | IAMMEI</footer>
+  <Footer />
 </Layout>

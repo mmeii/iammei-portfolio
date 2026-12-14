@@ -1,0 +1,21 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  card: CollectionEntry<'cards'>;
+}
+
+const { card } = Astro.props;
+const { title, type, date } = card.data;
+const { Content } = await render(card);
+const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+
+<li class:list={['card', `card-${type}`]}>
+  <p class="card-meta">
+    <span class="card-type">{type}</span>
+    <time datetime={date.toISOString().slice(0, 10)}>{day}</time>
+  </p>
+  <h2>{title}</h2>
+  <Content />
+</li>

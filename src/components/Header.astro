@@ -1,26 +1,10 @@
-<header class="container">
-  <nav class="navbar navbar-expand-sm navbar-light bg-light w-100" aria-label="Primary navigation">
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-toggle="collapse"
-      data-target="#navbarNavAltMarkup"
-      aria-controls="navbarNavAltMarkup"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav mr-auto mt-1 mt-lg-0">
-        <a class="nav-link" href="#intro">Home</a>
-        <a class="nav-link" href="#contact">Contact</a>
-      </div>
-      <button type="button" class="btn btn-sm theme-toggle" id="themeToggle" aria-pressed="false">
-        <i class="fas fa-moon" aria-hidden="true"></i> Dark mode
-      </button>
-    </div>
-  </nav>
+<header class="intro">
+  <img src="https://github.com/mmeii.png?size=240" alt="Mengmei Tu's avatar" width="112" height="112" />
+  <div>
+    <h1>Mengmei Tu</h1>
+    <p>Hello friends, this is my corner of the internet.</p>
+  </div>
+  <button type="button" class="sticker theme-toggle" id="themeToggle"></button>
 </header>
 
 <script>
@@ -29,8 +13,8 @@
 
   const render = () => {
     const dark = root.dataset.theme === 'dark';
-    button.setAttribute('aria-pressed', String(dark));
-    button.innerHTML = `<i class="fas fa-${dark ? 'sun' : 'moon'}" aria-hidden="true"></i> ${dark ? 'Light' : 'Dark'} mode`;
+    button.textContent = dark ? '☀︎' : '☾';
+    button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
   };
 
   button.addEventListener('click', () => {
