@@ -9,6 +9,9 @@ import { SAYINGS } from '../data/constants';
   <div>
     <h1>Hi, I'm Mei</h1>
     <div class="bubble">
+      <!-- The tail: its fill hides the bubble's border where the two join. -->
+      <svg class="tail" viewBox="0 0 16 24" aria-hidden="true"><path class="tail-fill" d="M14.5 2 3 12l11.5 10H17V2Z" />
+        <path class="tail-line" d="M14.5 2 3 12l11.5 10" /></svg>
       <!-- Every line sits invisibly in the same spot, so the bubble never changes size. -->
       {SAYINGS.map(({ text }) => <span class="sizer" aria-hidden="true">{text}</span>)}
       <span aria-hidden="true" id="typed">{SAYINGS[0].text}</span>

@@ -125,7 +125,7 @@ img {
   margin-top: 18px;
   padding: 10px 20px;
   border: 3px solid var(--text);
-  border-radius: 20px;
+  border-radius: 14px;
   background: var(--surface);
   box-shadow: 3px 3px 0 var(--accent);
 }
@@ -138,17 +138,25 @@ img {
   visibility: hidden;
 }
 
-.bubble::before {
-  content: '';
+.tail {
   position: absolute;
-  left: -10px;
-  top: 12px;
+  top: calc(50% - 12px);
+  left: -16px;
   width: 16px;
-  height: 16px;
-  background: var(--surface);
-  border-left: 3px solid var(--text);
-  border-bottom: 3px solid var(--text);
-  rotate: 45deg;
+  height: 24px;
+  overflow: visible;
+}
+
+.tail-fill {
+  fill: var(--surface);
+}
+
+.tail-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* The sticker that pops up on the bubble's corner */
