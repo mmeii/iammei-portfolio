@@ -4,5 +4,5 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "iammei-portfolio",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-08"
 }

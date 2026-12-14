@@ -17,8 +17,12 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
+          check-latest: true
           cache: npm
+
+      # Keeps npm as new as the one that writes the lock file.
+      - run: npm install -g npm@latest
 
       - run: npm ci
 
