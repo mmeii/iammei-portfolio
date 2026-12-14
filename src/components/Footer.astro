@@ -53,7 +53,10 @@
       sticker.style.top = `${top}px`;
       document.body.append(sticker);
 
-      const reach = random(-190, 120);
+      // Mostly leftwards, into the space under the cards. Each sticker gets its own
+      // slice of that space so they don't bunch up, and none leaves a narrow screen.
+      const span = Math.min(620, left + width / 2 - 30);
+      const reach = i < 8 ? -span * ((i + random(0.2, 1)) / 8) : random(20, 110);
       const height = random(60, 130); // stays inside the gap above the footer
       const spin = random(-120, 120);
 
@@ -62,7 +65,7 @@
       const frames = Array.from({ length: 31 }, (_, step) => {
         const t = step / 30;
         const u = t / 0.55;
-        const x = reach * t;
+        const x = reach * t * (2 - t); // quick to spread, then slows
         const y = height * (u * u - 2 * u);
         const scale = Math.min(1, 0.4 + t * 5);
         return {
@@ -71,7 +74,7 @@
         };
       });
 
-      sticker.animate(frames, { duration: random(1000, 1300), easing: 'linear', fill: 'forwards' }).onfinish = () =>
+      sticker.animate(frames, { duration: random(1200, 1600), easing: 'linear', fill: 'forwards' }).onfinish = () =>
         sticker.remove();
     }
   };
