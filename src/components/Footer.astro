@@ -15,9 +15,48 @@ import { ADJECTIVES } from '../data/constants';
   const button = document.getElementById('day')!;
   let index = 0;
 
+  const stickers = ['https://github.com/mmeii.png?size=96', '⭐', '🌼', '💛', '✨'];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const random = (min: number, max: number) => min + Math.random() * (max - min);
+
+  // Throws a handful of stickers up from the button; each removes itself when done.
+  const burst = () => {
+    const { left, top, width } = button.getBoundingClientRect();
+
+    for (let i = 0; i < 10; i++) {
+      const item = stickers[i % stickers.length];
+      const sticker = document.createElement(item.startsWith('https') ? 'img' : 'span');
+      if (sticker instanceof HTMLImageElement) {
+        sticker.src = item;
+        sticker.alt = '';
+      } else {
+        sticker.textContent = item;
+      }
+      sticker.className = 'burst';
+      sticker.setAttribute('aria-hidden', 'true');
+      sticker.style.left = `${left + width / 2}px`;
+      sticker.style.top = `${top}px`;
+      document.body.append(sticker);
+
+      const x = random(-160, 100);
+      const y = random(-200, -60);
+      const spin = random(-45, 45);
+
+      sticker.animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${x}px), ${y}px) rotate(${spin}deg)`, opacity: 1, offset: 0.6 },
+          { transform: `translate(calc(-50% + ${x * 1.2}px), ${y + 60}px) rotate(${spin * 2}deg)`, opacity: 0 },
+        ],
+        { duration: random(800, 1200), easing: 'ease-out', fill: 'forwards' },
+      ).onfinish = () => sticker.remove();
+    }
+  };
+
   button.addEventListener('click', () => {
     index = (index + 1) % ADJECTIVES.length;
     const word = ADJECTIVES[index];
     button.textContent = `Have ${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word} day`;
+    if (!reduceMotion.matches) burst();
   });
 </script>
