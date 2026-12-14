@@ -217,8 +217,13 @@ footer nav {
   position: fixed;
   z-index: 10;
   pointer-events: none;
-  font-size: 2rem;
-  line-height: 1;
+  width: 40px;
+  height: 40px;
+}
+
+.burst svg {
+  display: block;
+  filter: drop-shadow(2px 2px 0 var(--shadow));
 }
 
 img.burst {
