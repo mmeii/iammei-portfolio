@@ -15,7 +15,7 @@ const board = featured ? [featured, ...cards.filter((card) => card !== featured)
 
   <main>
     <ul class="board">
-      {board.map((card) => <Card card={card} featured={card === featured} />)}
+      {board.map((card, index) => <Card card={card} featured={card === featured} index={index} />)}
     </ul>
   </main>
 

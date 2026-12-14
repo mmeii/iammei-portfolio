@@ -4,15 +4,16 @@ import { render, type CollectionEntry } from 'astro:content';
 interface Props {
   card: CollectionEntry<'cards'>;
   featured?: boolean;
+  index?: number;
 }
 
-const { card, featured = false } = Astro.props;
+const { card, featured = false, index = 0 } = Astro.props;
 const { title, type, date } = card.data;
 const { Content } = await render(card);
 const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<li class:list={['card', `card-${type}`, { 'card-featured': featured }]}>
+<li class:list={['card', `card-${type}`, { 'card-featured': featured }]} style={`--order: ${Math.min(index, 8)}`}>
   <p class="card-meta">
     <span class="card-type">{type}</span>
     <time datetime={date.toISOString().slice(0, 10)}>{day}</time>
