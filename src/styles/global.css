@@ -213,6 +213,16 @@ button.sticker:active {
   box-shadow: 1px 1px 0 var(--shadow);
 }
 
+/* The footer button matches the speech bubble. */
+#luck {
+  border: 3px solid var(--text);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+#luck:active {
+  box-shadow: 1px 1px 0 var(--accent);
+}
+
 .theme-toggle {
   position: absolute;
   top: 20px;
