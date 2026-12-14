@@ -245,7 +245,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-top: 56px;
+  margin-top: 160px; /* room for the sticker burst */
 }
 
 footer nav {
