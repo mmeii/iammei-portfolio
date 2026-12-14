@@ -1,19 +1,19 @@
----
-import { ADJECTIVES } from '../data/constants';
----
 
 <footer>
   <nav aria-label="Elsewhere">
     <a href="https://github.com/mmeii" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
-  <button type="button" class="sticker" id="day" title="Get another one">Have a {ADJECTIVES[0]} day</button>
+  <button type="button" class="sticker" id="luck">
+    <span aria-live="polite">Press for a little luck</span>
+  </button>
 </footer>
 
 <script>
-  import { ADJECTIVES } from '../data/constants';
+  import { WISHES } from '../data/constants';
 
-  const button = document.getElementById('day')!;
-  let index = 0;
+  const button = document.getElementById('luck')!;
+  const label = button.querySelector('span')!;
+  let next = 0;
 
   // Drawn shapes in the card colors, with the same white outline as the avatar.
   const shape = (color: string, body: string) =>
@@ -66,9 +66,8 @@ import { ADJECTIVES } from '../data/constants';
   };
 
   button.addEventListener('click', () => {
-    index = (index + 1) % ADJECTIVES.length;
-    const word = ADJECTIVES[index];
-    button.textContent = `Have ${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word} day`;
+    label.textContent = WISHES[next];
+    next = (next + 1) % WISHES.length;
     if (!reduceMotion.matches) burst();
   });
 </script>
