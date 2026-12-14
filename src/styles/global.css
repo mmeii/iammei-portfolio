@@ -27,10 +27,18 @@
 body {
   max-width: 960px;
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: clamp(48px, 12vh, 128px) 24px 40px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   font: 400 1.0625rem/1.6 'DM Sans', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
+}
+
+/* Fills spare height so the footer sits at the bottom of tall windows. */
+main {
+  flex: 1;
 }
 
 h1,
@@ -103,6 +111,7 @@ button.sticker {
   padding: 8px 18px;
   font: 700 1rem 'DM Sans', system-ui, sans-serif;
   cursor: pointer;
+  user-select: none;
 }
 
 button.sticker:active {
