@@ -38,7 +38,7 @@
   const burst = () => {
     const { left, top, width } = button.getBoundingClientRect();
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 18; i++) {
       const item = stickers[i % stickers.length];
       const sticker = document.createElement(item.startsWith('https') ? 'img' : 'span');
       if (sticker instanceof HTMLImageElement) {
@@ -56,25 +56,26 @@
       // Mostly leftwards, into the space under the cards. Each sticker gets its own
       // slice of that space so they don't bunch up, and none leaves a narrow screen.
       const span = Math.min(620, left + width / 2 - 30);
-      const reach = i < 8 ? -span * ((i + random(0.2, 1)) / 8) : random(20, 110);
-      const height = random(60, 130); // stays inside the gap above the footer
-      const spin = random(-120, 120);
+      const reach = i < 15 ? -span * ((i + random(0.2, 1)) / 15) : random(20, 120);
+      const height = random(130, 340);
+      const size = random(0.8, 1.5);
+      const spin = random(-260, 260);
 
       // One continuous arc, sampled finely so speed never jumps between keyframes.
-      // Each sticker peaks 55% of the way through, then starts to fall.
+      // Each sticker peaks 45% of the way through, then drops past the button, fading.
       const frames = Array.from({ length: 31 }, (_, step) => {
         const t = step / 30;
-        const u = t / 0.55;
+        const u = t / 0.45;
         const x = reach * t * (2 - t); // quick to spread, then slows
         const y = height * (u * u - 2 * u);
-        const scale = Math.min(1, 0.4 + t * 5);
+        const scale = size * Math.min(1, 0.3 + t * 6);
         return {
           transform: `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${spin * t}deg) scale(${scale})`,
-          opacity: Math.min(1, (1 - t) / 0.35),
+          opacity: t < 0.45 ? 1 : ((1 - t) / 0.55) ** 2,
         };
       });
 
-      sticker.animate(frames, { duration: random(1200, 1600), easing: 'linear', fill: 'forwards' }).onfinish = () =>
+      sticker.animate(frames, { duration: random(1400, 2000), easing: 'linear', fill: 'forwards' }).onfinish = () =>
         sticker.remove();
     }
   };
