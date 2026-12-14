@@ -11,7 +11,7 @@ npm run build   # create production build in dist/
 npm run preview # run the production build locally
 ```
 
-The static assets (images, favicon, and `_redirects`) live in `public/` so they are copied directly into the production build.
+The static assets (favicon and `_redirects`) live in `public/` so they are copied directly into the production build.
 The profile picture is loaded from the GitHub avatar at `github.com/mmeii.png`, so it follows GitHub.
 
 ## Deployment

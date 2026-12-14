@@ -1,9 +1,6 @@
 ---
 import Greeting from '../components/Greeting.astro';
 import Header from '../components/Header.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SkillsCard from '../components/SkillsCard.astro';
-import { PROJECTS } from '../data/projects';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -24,39 +21,6 @@ import Layout from '../layouts/Layout.astro';
           </h1>
           <h4 class="subtitle">Full Stack Web Developer</h4>
         </div>
-      </div>
-
-      <div class="arrow">
-        <a href="#about" aria-label="Scroll to about section">
-          <i class="fas fa-angle-down" aria-hidden="true"></i>
-        </a>
-      </div>
-    </section>
-
-    <section id="about" class="container">
-      <div class="container">
-        <h1>Nice to meet you.</h1>
-        <h4 class="subtitle">
-          I am an enthusiastic full stack web developer with a passion for creating web applications and maintaining
-          enhanced user experiences built on JavaScript technologies.
-        </h4>
-      </div>
-    </section>
-
-    <SkillsCard />
-
-    <section id="portfolio" class="container p-3">
-      <h1>Recent Projects.</h1>
-      <h4 class="subtitle">
-        Visit my{' '}
-        <a id="gitHub" href="https://github.com/mmeii" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>{' '}
-        to see more works by me.
-      </h4>
-
-      <div class="row justify-content-center">
-        {PROJECTS.map((project) => <ProjectCard project={project} />)}
       </div>
     </section>
 
