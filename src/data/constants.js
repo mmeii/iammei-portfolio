@@ -12,11 +12,13 @@ export const WISHES = [
   'May a friendly dog say hello',
 ];
 
-// What the avatar says, one line per hover or tap. Edit freely.
+// What the avatar says. The first line shows on load; each hover or tap moves on.
+// `sticker` names a drawing in stickers.js that pops up with the line.
 export const SAYINGS = [
-  'Tiramisu? Yes, please.',
-  'Is it matcha o’clock yet?',
-  'Doxiepoos are the best. I don’t make the rules.',
-  'There is always room for dessert.',
-  'Hi! Thanks for stopping by.',
+  { text: 'Welcome to my corner of the internet.' },
+  { text: 'Tiramisu? Yes, please.', sticker: 'tiramisu' },
+  { text: 'Is it matcha o’clock yet?', sticker: 'matcha' },
+  { text: 'Doxiepoos are the best. I don’t make the rules.', sticker: 'doxiepoo' },
+  { text: 'There is always room for dessert.', sticker: 'shortcake' },
+  { text: 'Hi! Thanks for stopping by.', sticker: 'cupcake' },
 ];

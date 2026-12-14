@@ -6,8 +6,9 @@ const art = (shapes, details = '') =>
 
 const curls = (color, points) => points.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`).join('');
 
-// The heart and flower are in every burst.
+// The star, heart and flower are in every burst.
 export const ALWAYS = [
+  art('<path d="M24 4l6 13 14 2-10 10 3 15-13-8-13 8 3-15L4 19l14-2z" fill="#faad15"/>'),
   art('<path d="M24 42C10 33 4 25 4 17a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 8-6 16-20 25z" fill="#ffc9c0"/>'),
   art(
     [0, 72, 144, 216, 288].map((angle) => `<circle cx="24" cy="13" r="9" fill="#c9d8ff" transform="rotate(${angle} 24 24)"/>`).join(''),

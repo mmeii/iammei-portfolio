@@ -117,49 +117,79 @@ img {
   transform: rotate(-4deg);
 }
 
-/* Speech bubble, hanging below the avatar so it is never cut off at the top. */
+/* Speech bubble under the name, pointing back at the avatar. It takes up its
+   own space in the layout, so it never covers a card. */
 .bubble {
-  position: absolute;
-  top: calc(100% + 16px);
-  left: 0;
-  z-index: 20;
-  width: max-content;
-  max-width: 230px;
-  padding: 10px 16px;
-  border-radius: 18px;
-  background: #fff;
-  color: #1f1a17;
-  box-shadow: 0 6px 16px rgba(60, 40, 20, 0.22);
-  font: 700 0.95rem/1.4 'DM Sans', system-ui, sans-serif;
-  text-align: left;
-  opacity: 0;
-  scale: 0.8;
-  transform-origin: top left;
-  pointer-events: none;
-  transition:
-    opacity 0.15s ease,
-    scale 0.15s ease;
+  position: relative;
+  display: inline-grid;
+  margin-top: 10px;
+  padding: 8px 18px;
+  border: 3px solid var(--text);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.bubble > span:not(.pop, .sr-only) {
+  grid-area: 1 / 1;
+}
+
+.sizer {
+  visibility: hidden;
 }
 
 .bubble::before {
   content: '';
   position: absolute;
-  top: -8px;
-  left: 44px;
-  width: 18px;
-  height: 18px;
-  background: #fff;
+  left: -10px;
+  top: 12px;
+  width: 16px;
+  height: 16px;
+  background: var(--surface);
+  border-left: 3px solid var(--text);
+  border-bottom: 3px solid var(--text);
   rotate: 45deg;
 }
 
-.avatar.is-talking .bubble {
-  opacity: 1;
-  scale: 1;
+/* The sticker that pops up on the bubble's corner */
+.pop {
+  position: absolute;
+  top: -26px;
+  right: -22px;
+  width: 46px;
+  height: 46px;
+  rotate: 10deg;
+  pointer-events: none;
 }
 
-.intro p {
-  margin: 4px 0 0;
-  color: var(--muted);
+.pop svg {
+  display: block;
+  filter: drop-shadow(2px 2px 0 var(--shadow));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .intro {
+    gap: 14px;
+  }
+
+  .intro img {
+    width: 76px;
+    height: 76px;
+  }
+
+  .bubble {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
 }
 
 button.sticker {
@@ -421,10 +451,6 @@ a.sticker {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble {
-    transition: none;
-  }
-
   .card {
     transition: none;
   }

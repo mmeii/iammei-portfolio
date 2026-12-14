@@ -1,41 +1,65 @@
+---
+import { SAYINGS } from '../data/constants';
+---
+
 <header class="intro">
-  <button type="button" class="avatar" id="avatar">
-    <img src="https://github.com/mmeii.png?size=240" alt="Mei's avatar" width="112" height="112" />
-    <span class="bubble" aria-live="polite"></span>
+  <button type="button" class="avatar" id="avatar" aria-label="Hear something from Mei">
+    <img src="https://github.com/mmeii.png?size=240" alt="" width="112" height="112" />
   </button>
   <div>
     <h1>Hi, I'm Mei</h1>
-    <p>Welcome to my corner of the internet.</p>
+    <div class="bubble">
+      <!-- Every line sits invisibly in the same spot, so the bubble never changes size. -->
+      {SAYINGS.map(({ text }) => <span class="sizer" aria-hidden="true">{text}</span>)}
+      <span aria-hidden="true" id="typed">{SAYINGS[0].text}</span>
+      <span class="sr-only" aria-live="polite" id="spoken"></span>
+      <span class="pop" aria-hidden="true" id="pop"></span>
+    </div>
   </div>
   <button type="button" class="sticker theme-toggle" id="themeToggle"></button>
 </header>
 
 <script>
   import { SAYINGS } from '../data/constants';
+  import { STICKERS } from '../data/stickers';
 
-  // The avatar talks: a new line on each hover or tap.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // The avatar talks: it wiggles, types a new line and shows a matching sticker.
   const avatar = document.getElementById('avatar')!;
-  const bubble = avatar.querySelector('.bubble')!;
+  const typed = document.getElementById('typed')!;
+  const spoken = document.getElementById('spoken')!;
+  const pop = document.getElementById('pop')!;
   let line = 0;
+  let typing = 0;
 
   const speak = () => {
-    bubble.textContent = SAYINGS[line];
     line = (line + 1) % SAYINGS.length;
-    avatar.classList.add('is-talking');
+    const { text, sticker } = SAYINGS[line];
+    spoken.textContent = text;
+    pop.innerHTML = sticker ? STICKERS[sticker as keyof typeof STICKERS] : '';
+    clearInterval(typing);
+
+    if (reduceMotion.matches) {
+      typed.textContent = text;
+      return;
+    }
+
+    let length = 0;
+    typed.textContent = '';
+    typing = window.setInterval(() => {
+      typed.textContent = text.slice(0, ++length);
+      if (length >= text.length) clearInterval(typing);
+    }, 24);
+
+    avatar.animate({ rotate: ['0deg', '-10deg', '8deg', '-4deg', '0deg'] }, { duration: 450 });
+    pop.animate({ scale: ['0', '1.25', '1'], rotate: ['-30deg', '18deg', '10deg'] }, { duration: 400, easing: 'ease-out' });
   };
-  const hush = () => avatar.classList.remove('is-talking');
 
   avatar.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse') speak();
   });
-  avatar.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') hush();
-  });
   avatar.addEventListener('click', speak);
-  avatar.addEventListener('blur', hush);
-  avatar.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') hush();
-  });
 
   const root = document.documentElement;
   const button = document.getElementById('themeToggle')!;
