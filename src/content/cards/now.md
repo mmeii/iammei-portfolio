@@ -1,7 +1,7 @@
 ---
-title: What I am into
+title: Barista era
 type: now
 date: 2026-12-14
 ---
 
-Placeholder: a few lines about this month.
+I got a Ninja barista machine and now my mornings are a tiny café. A different coffee every day, and yes, I am taking it very seriously.

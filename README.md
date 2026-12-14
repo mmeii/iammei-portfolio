@@ -16,7 +16,16 @@ The profile picture is loaded from the GitHub avatar at `github.com/mmeii.png`, 
 
 ## Adding a card
 
-The home page is a board of cards, newest first. Add a Markdown file to `src/content/cards/`:
+The home page is a board of cards, newest first. The quickest way to add one:
+
+```bash
+npm run card
+```
+
+It asks for a type, title, words, link and picture, then writes the file for you. Pictures are shrunk and
+stripped of hidden details, such as location, on the way in.
+
+Or add a Markdown file to `src/content/cards/` yourself:
 
 ```md
 ---

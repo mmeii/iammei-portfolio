@@ -1,0 +1,99 @@
+// Asks a few questions and writes a new card. Run with: npm run card
+import { existsSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+const TYPES = ['now', 'note', 'toy', 'find', 'photo'];
+const root = new URL('../', import.meta.url);
+
+const rl = createInterface({ input: process.stdin, output: process.stdout });
+const lines = rl[Symbol.asyncIterator]();
+
+async function ask(question) {
+  process.stdout.write(question);
+  const { value, done } = await lines.next();
+  if (done) {
+    console.log('\nStopped, no card was made.');
+    process.exit(1);
+  }
+  return value.trim();
+}
+
+// A file dragged into the terminal arrives quoted or with backslashes.
+const cleanPath = (input) =>
+  input
+    .replace(/^(['"])(.*)\1$/, '$2')
+    .replace(/\\(.)/g, '$1')
+    .replace(/^~(?=\/)/, homedir());
+
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+// The first name that no file has yet: name.md, name-2.md, and so on.
+function freeFile(folder, name, extension) {
+  let file = new URL(`${folder}${name}.${extension}`, root);
+  for (let n = 2; existsSync(file); n++) file = new URL(`${folder}${name}-${n}.${extension}`, root);
+  return file;
+}
+
+// Shrinks the picture and drops its hidden details, such as where it was taken.
+async function addPicture(source, name) {
+  const { format } = await sharp(source).metadata();
+  const extension = { jpeg: 'jpg', png: 'png', gif: 'gif', webp: 'webp' }[format];
+  if (!extension) throw new Error(`${format} pictures don't show in browsers. Save it as a JPG first.`);
+
+  const file = freeFile('public/', name, extension);
+  await sharp(source, { animated: true })
+    .autoOrient()
+    .resize({ width: 1200, withoutEnlargement: true })
+    .toFile(fileURLToPath(file));
+  return file;
+}
+
+let type;
+while (!TYPES.includes(type)) {
+  const answer = (await ask(`Type (${TYPES.map((t, i) => `${i + 1} ${t}`).join(', ')}): `)).toLowerCase();
+  type = TYPES[answer - 1] ?? answer;
+}
+
+let title = '';
+while (!title) title = await ask('Title: ');
+
+const today = new Date().toLocaleDateString('en-CA');
+const name = slugify(title) || `${type}-${today}`;
+
+console.log('Words. Each line is a paragraph. Press Enter on an empty line to finish.');
+const words = [];
+for (let line = await ask('> '); line; line = await ask('> ')) words.push(line);
+
+const link = await ask('Link (Enter to skip): ');
+
+let picture = '';
+for (;;) {
+  const source = cleanPath(await ask('Picture, drag it here (Enter to skip): '));
+  if (!source) break;
+  try {
+    const file = await addPicture(source, name);
+    const fileName = file.pathname.split('/').pop();
+    const alt = (await ask('What does the picture show? ')).replace(/[[\]]/g, '') || title;
+    picture = `![${alt}](/${fileName})`;
+    break;
+  } catch (error) {
+    console.log(`Couldn't add that picture: ${error.message}`);
+  }
+}
+rl.close();
+
+const body = [picture, ...words, link && `[Take a look](<${link}>)`].filter(Boolean).join('\n\n');
+const card = freeFile('src/content/cards/', name, 'md');
+await writeFile(card, `---\ntitle: ${JSON.stringify(title)}\ntype: ${type}\ndate: ${today}\n---\n\n${body}\n`);
+
+console.log(`\nMade ${fileURLToPath(card)}`);
+console.log('See it with: npm run dev');
