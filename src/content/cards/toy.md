@@ -1,7 +1,7 @@
 ---
-title: A tiny experiment
+title: Make me a coffee
 type: toy
-date: 2026-12-12
+date: 2026-12-14
 ---
 
-Placeholder: a link to something you can poke at.
+Can't decide what to drink this morning? [Press the button](https://mmeii.github.io/make-me-a-coffee/) and I'll pick.
