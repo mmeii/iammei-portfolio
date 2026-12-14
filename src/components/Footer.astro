@@ -38,7 +38,7 @@
   const burst = () => {
     const { left, top, width } = button.getBoundingClientRect();
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 8; i++) {
       const item = stickers[i % stickers.length];
       const sticker = document.createElement(item.startsWith('https') ? 'img' : 'span');
       if (sticker instanceof HTMLImageElement) {
@@ -53,8 +53,8 @@
       sticker.style.top = `${top}px`;
       document.body.append(sticker);
 
-      const reach = random(-190, 120);
-      const height = random(90, 200);
+      const reach = random(-240, 80);
+      const height = random(8, 30); // low enough to stay in the gap under the cards
       const spin = random(-120, 120);
 
       // One continuous arc, sampled finely so speed never jumps between keyframes.
