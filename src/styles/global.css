@@ -121,6 +121,8 @@ img {
    own space in the layout, so it never covers a card. */
 .bubble {
   position: relative;
+  cursor: pointer;
+  user-select: none;
   display: inline-grid;
   margin-top: 18px;
   padding: 10px 20px;
@@ -213,13 +215,15 @@ button.sticker:active {
   box-shadow: 1px 1px 0 var(--shadow);
 }
 
-/* The footer button matches the speech bubble. */
-#luck {
+/* The page's buttons match the speech bubble. */
+#luck,
+.theme-toggle {
   border: 3px solid var(--text);
   box-shadow: 3px 3px 0 var(--accent);
 }
 
-#luck:active {
+#luck:active,
+.theme-toggle:active {
   box-shadow: 1px 1px 0 var(--accent);
 }
 

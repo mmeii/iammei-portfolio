@@ -8,7 +8,7 @@ import { SAYINGS } from '../data/constants';
   </button>
   <div>
     <h1>Hi, I'm Mei</h1>
-    <div class="bubble">
+    <div class="bubble" id="bubble">
       <!-- The tail: its fill hides the bubble's border where the two join. -->
       <svg class="tail" viewBox="0 0 16 24" aria-hidden="true"><path class="tail-fill" d="M14.5 2 3 12l11.5 10H17V2Z" />
         <path class="tail-line" d="M14.5 2 3 12l11.5 10" /></svg>
@@ -63,6 +63,7 @@ import { SAYINGS } from '../data/constants';
     if (event.pointerType === 'mouse') speak();
   });
   avatar.addEventListener('click', speak);
+  document.getElementById('bubble')!.addEventListener('click', speak);
 
   const root = document.documentElement;
   const button = document.getElementById('themeToggle')!;
