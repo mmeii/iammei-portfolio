@@ -497,6 +497,11 @@ button.sticker:active {
   font-size: 1.35rem;
 }
 
+/* Plain white paper glares on the dark page, so it turns cream there. */
+[data-theme='dark'] :is(.card-note, .card-photo) {
+  background-color: #f3eadb;
+}
+
 /* The outline goes around the whole tile or card, since all of it can be clicked. */
 .card-link:focus-visible {
   outline: none;
