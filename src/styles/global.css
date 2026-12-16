@@ -94,12 +94,12 @@ img {
   height: auto;
 }
 
-/* The white outline and hard shadow come from the avatar's sticker look. */
+/* Every button matches the speech bubble: dark outline, gold shadow. */
 .sticker {
   background: var(--surface);
   color: var(--text);
-  border: 4px solid #fff;
-  box-shadow: 4px 4px 0 var(--shadow);
+  border: 3px solid var(--text);
+  box-shadow: 3px 3px 0 var(--accent);
 }
 
 .intro {
@@ -286,21 +286,7 @@ button.sticker {
 }
 
 button.sticker:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--shadow);
-}
-
-/* The page's buttons match the speech bubble. */
-#luck,
-#share,
-.theme-toggle {
-  border: 3px solid var(--text);
-  box-shadow: 3px 3px 0 var(--accent);
-}
-
-#luck:active,
-#share:active,
-.theme-toggle:active {
+  transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--accent);
 }
 
@@ -354,7 +340,8 @@ button.sticker:active {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 20px calc(var(--stub) + 14px) 20px 22px;
+  /* Top and bottom match, with room above for a tag. */
+  padding: 28px calc(var(--stub) + 14px) 28px 22px;
   border-radius: 12px;
   background: #fff;
   color: #1f1a17;
@@ -363,12 +350,6 @@ button.sticker:active {
     radial-gradient(circle 11px at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
   rotate: -1.2deg;
   transition: rotate 0.2s ease, translate 0.2s ease;
-}
-
-/* Keeps the tag off the name, however narrow the ticket gets. */
-.tile:has(.tile-tag) {
-  padding-top: 32px;
-  padding-bottom: 14px;
 }
 
 .tile::after {
@@ -594,9 +575,9 @@ button.sticker:active {
 
 .problem button {
   margin-top: 8px;
-  background: var(--accent);
+  border-color: #1f1a17;
+  background: #fff;
   color: #1f1a17;
-  box-shadow: 4px 4px 0 #1f1a17;
   rotate: 2deg;
 }
 
@@ -932,13 +913,27 @@ button.sticker:active {
   transform: rotate(-3deg);
 }
 
-/* Note: lined paper. Every line of text is one 28px rule tall. */
+/* Note: a lined pad, with one rule under the title and the rest starting where
+   the words do (padding, a 28px title and the gap: 72px). */
 .card-note {
-  gap: 0;
   line-height: 28px;
-  background-image: linear-gradient(transparent 27px, #d3e3ee 27px);
-  background-origin: content-box;
-  background-size: 100% 28px;
+  background-image: linear-gradient(#d3e3ee, #d3e3ee);
+  background-position: 0 64px;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.card-note::after {
+  content: '';
+  position: absolute;
+  inset: 72px 0 0;
+  z-index: -1; /* above the paper, under the words */
+  background: linear-gradient(transparent 27px, #d3e3ee 27px) 0 0 / 100% 28px;
+}
+
+.card-note h1,
+.card-note h3 {
+  line-height: 28px;
 }
 
 /* A card on its own page */
@@ -951,15 +946,6 @@ button.sticker:active {
 .single .board {
   grid-template-columns: 1fr;
   margin-top: 48px;
-}
-
-.card-note h1,
-.card-note h3 {
-  line-height: 28px;
-}
-
-.card-note .card-meta {
-  padding-top: 28px;
 }
 
 /* Toy: blue graph paper */
@@ -1188,9 +1174,11 @@ a.sticker {
   }
 }
 
-/* Outlines would be cut off by the notches, so they go inside. */
+/* Outlines would be cut off by the notches, so they go inside. Tickets stay light
+   in both themes, so the outline stays dark. */
 .tile:has(.card-link:focus-visible) {
   outline-offset: -8px;
+  outline-color: #1f1a17;
 }
 
 @media (min-width: 361px) and (max-width: 520px) {

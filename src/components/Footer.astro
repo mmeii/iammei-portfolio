@@ -50,7 +50,7 @@
       }
     } catch (error) {
       // Closing the share menu is not a failure.
-      if ((error as Error).name !== 'AbortError') share.textContent = "Couldn't copy";
+      if ((error as Error).name !== 'AbortError') share.textContent = 'Couldn’t copy';
     }
   });
 

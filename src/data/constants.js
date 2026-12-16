@@ -39,7 +39,7 @@ export const WISHES = [
   'May you get the good parking spot',
   'May your train arrive as you do',
   'May your package come a day early',
-  "May the rain wait until you're indoors",
+  'May the rain wait until you’re indoors',
   'May your playlist play the right song next',
   'May your plants grow a new leaf',
   'May a puppy fall asleep on your feet',

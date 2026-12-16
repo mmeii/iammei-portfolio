@@ -5,6 +5,6 @@ date: 2026-12-16
 url: https://inout.iammei.com/
 icon: inout
 color: '#d9d2ff'
-blurb: What's in and out for you?
+blurb: What’s in and out for you?
 tag: '2027'
 ---
