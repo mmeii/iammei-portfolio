@@ -730,7 +730,8 @@ button.sticker:active:enabled {
   left: 0;
   right: 0;
   width: fit-content;
-  max-width: 100%;
+  /* Leaves room on both sides for the thumbs-up, which hangs off the corner. */
+  max-width: calc(100% - 68px);
   margin: 0 auto;
   visibility: hidden;
   pointer-events: none;
