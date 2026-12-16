@@ -27,28 +27,39 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
         <button type="button" id="draw" aria-label="Pull an idea from the jar">
           <svg viewBox="0 0 200 220" aria-hidden="true">
             <path class="glass" d="M58 46h84v12c0 8 32 14 32 38v88q0 26-26 26H52q-26 0-26-26V96c0-24 32-30 32-38z"/>
-            <g class="slips" stroke="#1f1a17" stroke-width="2" stroke-linejoin="round">
-            <g transform="translate(34 181) rotate(-8 15 11)"><path fill="#ffd3e2" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(70 184) rotate(6 15 11)"><path fill="#ffdf8a" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(108 182) rotate(-5 15 11)"><path fill="#d9d2ff" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(136 178) rotate(14 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(46 162) rotate(16 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(86 163) rotate(-14 15 11)"><path fill="#ffd5ce" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(122 160) rotate(9 15 11)"><path fill="#ffdf8a" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(36 142) rotate(-20 15 11)"><path fill="#d9d2ff" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(68 144) rotate(7 15 11)"><path fill="#ffd3e2" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-            <g transform="translate(106 141) rotate(-8 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <!-- Folded paper lucky stars, from the bottom of the heap up. -->
+            <g class="slips" stroke="#1f1a17" stroke-width="1.6" stroke-linejoin="round">
+              <g><path fill="#ffd3e2" d="M54.0 180.9L54.4 189.7L60.7 195.9L52.4 199.0L48.5 206.9L42.9 200.0L34.2 198.7L39.1 191.3L37.6 182.6L46.2 184.9z"/></g>
+              <g><path fill="#ffdf8a" d="M76.6 185.0L75.8 193.8L81.2 200.8L72.5 202.7L67.5 210.0L63.0 202.4L54.5 199.9L60.4 193.2L60.2 184.4L68.3 187.9z"/></g>
+              <g><path fill="#d9d2ff" d="M93.1 180.4L96.1 188.7L103.9 192.8L97.0 198.2L95.5 206.9L88.2 201.9L79.4 203.2L81.9 194.7L78.0 186.8L86.8 186.5z"/></g>
+              <g><path fill="#cdeccf" d="M122.7 187.0L120.1 195.4L123.9 203.4L115.0 203.5L108.6 209.6L105.8 201.2L98.0 197.0L105.1 191.7L106.8 183.0L114.0 188.1z"/></g>
+              <g><path fill="#ffd5ce" d="M146.2 187.2L142.1 195.0L144.2 203.5L135.5 202.0L128.1 206.7L126.9 197.9L120.1 192.3L128.1 188.5L131.3 180.3L137.4 186.6z"/></g>
+              <g><path fill="#ffd3e2" d="M157.6 176.8L159.7 185.3L167.0 190.2L159.5 194.9L157.1 203.4L150.4 197.7L141.5 198.0L144.9 189.9L141.8 181.6L150.6 182.2z"/></g>
+              <g><path fill="#ffdf8a" d="M46.7 161.3L49.9 169.5L57.9 173.3L51.1 178.9L49.9 187.7L42.5 183.0L33.8 184.5L35.9 176.0L31.8 168.2L40.6 167.6z"/></g>
+              <g><path fill="#d9d2ff" d="M63.9 164.1L67.6 172.2L75.8 175.6L69.3 181.6L68.6 190.4L60.9 186.0L52.3 188.1L54.0 179.4L49.4 171.9L58.2 170.8z"/></g>
+              <g><path fill="#cdeccf" d="M82.5 163.0L87.0 170.6L95.5 173.1L89.6 179.8L89.8 188.6L81.7 185.1L73.4 188.0L74.2 179.2L68.8 172.2L77.5 170.3z"/></g>
+              <g><path fill="#ffd5ce" d="M113.9 170.2L111.1 178.6L114.7 186.6L105.9 186.6L99.4 192.5L96.7 184.1L89.0 179.7L96.2 174.6L98.0 165.9L105.1 171.2z"/></g>
+              <g><path fill="#ffd3e2" d="M136.2 171.2L130.8 178.2L131.6 187.0L123.3 184.1L115.2 187.6L115.4 178.8L109.5 172.1L118.0 169.6L122.5 162.0L127.5 169.3z"/></g>
+              <g><path fill="#ffdf8a" d="M152.4 162.8L151.8 171.6L157.2 178.6L148.7 180.7L143.8 188.0L139.1 180.5L130.6 178.1L136.3 171.4L136.0 162.5L144.1 165.9z"/></g>
+              <g><path fill="#d9d2ff" d="M158.7 158.1L162.5 166.1L170.7 169.3L164.4 175.4L163.8 184.2L156.0 180.1L147.5 182.2L149.0 173.5L144.3 166.1L153.1 164.9z"/></g>
+              <g><path fill="#cdeccf" d="M61.6 148.6L62.3 157.4L68.8 163.4L60.6 166.8L56.9 174.9L51.2 168.2L42.4 167.1L47.0 159.6L45.3 150.9L53.9 153.0z"/></g>
+              <g><path fill="#ffd5ce" d="M89.8 154.3L84.9 161.7L86.4 170.4L77.8 168.1L70.0 172.1L69.6 163.3L63.3 157.1L71.6 154.0L75.5 146.1L81.1 153.0z"/></g>
+              <g><path fill="#ffd3e2" d="M111.0 156.8L105.9 164.0L107.0 172.7L98.6 170.1L90.6 173.9L90.5 165.0L84.4 158.6L92.8 155.8L97.0 148.0L102.3 155.1z"/></g>
+              <g><path fill="#ffdf8a" d="M129.1 149.3L127.0 157.9L131.4 165.6L122.6 166.3L116.6 172.8L113.2 164.6L105.1 160.9L111.8 155.2L112.9 146.4L120.4 151.0z"/></g>
+              <g><path fill="#d9d2ff" d="M147.0 145.5L146.7 154.4L152.4 161.1L143.9 163.5L139.2 171.0L134.3 163.7L125.8 161.6L131.2 154.6L130.6 145.8L138.9 148.9z"/></g>
+              <g><path fill="#cdeccf" d="M94.2 133.0L95.9 141.7L103.0 147.0L95.2 151.2L92.4 159.6L86.0 153.5L77.1 153.4L80.9 145.4L78.3 137.0L87.0 138.1z"/></g>
+              <g><path fill="#ffd5ce" d="M113.1 130.4L116.1 138.7L123.9 142.8L117.0 148.2L115.5 156.9L108.2 151.9L99.4 153.2L101.9 144.7L98.0 136.8L106.8 136.5z"/></g>
             </g>
             <path class="shine" d="M41 100v66"/>
             <rect class="lid" x="50" y="22" width="100" height="26" rx="8"/>
             <path class="twine" d="M58 58h84M142 58l14 17M142 58l3 22"/>
-            <rect class="tag" x="62" y="66" width="76" height="28" rx="6" transform="rotate(-3 100 80)"/>
-            <path class="star" d="M100 70l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" />
           </svg>
         </button>
+        <!-- A label, so tapping the words shakes the jar too. -->
+        <label class="tapme" for="draw" aria-hidden="true">Tap me!</label>
       </div>
       <div class="landing">
-        <p class="hint">Tap the jar, then vote for what I should build.</p>
+        <p class="hint">Vote for what I should build.</p>
         <div class="slip">
           <p class="idea" role="status"></p>
           <button type="button" class="vote" hidden><Fragment set:html={THUMBS_UP} /><span></span></button>
@@ -128,6 +139,7 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
   draw.addEventListener('click', () => {
     if (!reduceMotion.matches) rattle();
     idea.textContent = IDEAS[nextIdea()];
+    document.querySelector('.tapme')!.textContent = 'Again!';
     // Each slip lands its own way: a new tilt, to the other side from the last one.
     lean = -lean;
     (slip as HTMLElement).style.setProperty('--tilt', `${lean * random(1.5, 4)}deg`);
