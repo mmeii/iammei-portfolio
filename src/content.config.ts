@@ -8,6 +8,12 @@ const cards = defineCollection({
     title: z.string(),
     type: z.enum(['now', 'note', 'toy', 'find', 'photo']),
     date: z.coerce.date(),
+    // A card with a url is an app: it shows as a tile on the shelf, not on the board.
+    url: z.url().optional(),
+    icon: z.string().optional(),
+    color: z.string().optional(),
+    blurb: z.string().optional(),
+    tag: z.string().optional(),
   }),
 });
 

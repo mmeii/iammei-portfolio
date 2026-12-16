@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { COMING_SOON } from '../data/constants';
+import { APP_ICONS, STICKERS } from '../data/stickers';
+
+interface Props {
+  apps: CollectionEntry<'cards'>[];
+}
+
+const { apps } = Astro.props;
+// An icon is the name of a drawing, or any emoji.
+const drawings: Record<string, string> = { ...STICKERS, ...APP_ICONS };
+---
+
+<section class="shelf-section" aria-labelledby="shelf-title">
+  <h2 id="shelf-title">Things to play with</h2>
+  <ul class:list={['shelf', { 'shelf-many': apps.length > 4 }]}>
+    {apps.map(({ data }) => (
+      <li class="tile" style={data.color && `background: ${data.color}`}>
+        {drawings[data.icon ?? '']
+          ? <span class="tile-icon" set:html={drawings[data.icon!]} />
+          : <span class="tile-icon" aria-hidden="true">{data.icon ?? '✨'}</span>}
+        <div>
+          <h3><a class="card-link" href={data.url}>{data.title}</a></h3>
+          {data.blurb && <p>{data.blurb}</p>}
+        </div>
+        <span class="tile-arrow" aria-hidden="true">↗</span>
+        {data.tag && <span class="tile-tag">{data.tag}</span>}
+      </li>
+    ))}
+  </ul>
+  {COMING_SOON.length > 0 && <p class="soon"><strong>Coming for 2027:</strong> {COMING_SOON.join(' · ')}</p>}
+</section>

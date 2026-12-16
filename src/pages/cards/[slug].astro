@@ -3,18 +3,15 @@ import { getEntry } from 'astro:content';
 import Card from '../../components/Card.astro';
 import Footer from '../../components/Footer.astro';
 import Layout from '../../layouts/Layout.astro';
+import { plainWords } from '../../lib/words';
 
 const card = await getEntry('cards', Astro.params.slug!);
 if (!card) return Astro.rewrite('/404');
+// Apps have no page of their own; send old links to the app.
+if (card.data.url) return Astro.redirect(card.data.url, 301);
 
-// The card's own words, without Markdown or HTML, for search results and link previews.
-const words = (card.body ?? '')
-  .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-  .replace(/<small>[\s\S]*?<\/small>/g, '')
-  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-  .replace(/<[^>]*>/g, ' ')
-  .replace(/\s+/g, ' ')
-  .trim();
+// Used for search results and link previews.
+const words = plainWords(card.body);
 const description = words.length > 155 ? `${words.slice(0, 154).replace(/\s+\S*$/, '')}…` : words;
 ---
 

@@ -1,7 +1,10 @@
 ---
-title: 2027 Bingo Card Maker
+title: Bingo card
 type: toy
 date: 2026-12-16
+url: https://bingo.iammei.com/
+icon: bingo
+color: '#ffd3e2'
+blurb: Turn your goals into a card.
+tag: '2027'
 ---
-
-What's on your list for next year? [Make your bingo card](https://bingo.iammei.com/) and send it to the group chat.

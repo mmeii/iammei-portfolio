@@ -23,7 +23,9 @@ npm run card
 
 It asks for the details and writes the file to `src/content/cards/`. Pictures are resized and stripped of location data.
 
-Each card also gets its own page at `/cards/<file-name>`, listed in the sitemap automatically. Renaming a file changes its address.
+A `toy` card with a link is an app: it shows as a tile under "Things to play with" and links straight to the app.
+
+Every other card also gets its own page at `/cards/<file-name>`, listed in the sitemap automatically. Renaming a file changes its address.
 
 ## License
 

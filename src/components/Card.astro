@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
+import { plainWords } from '../lib/words';
 
 interface Props {
   card: CollectionEntry<'cards'>;
@@ -12,11 +13,13 @@ const { card, featured = false, index = 0, single = false } = Astro.props;
 const Heading = single ? 'h1' : 'h2';
 const { title, type, date } = card.data;
 const { Content } = await render(card);
+// A short card is read in full on the board, so only longer ones link to their page.
+const linked = !single && plainWords(card.body).length > 200;
 const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <li class:list={['card', `card-${type}`, { 'card-featured': featured }]} style={`--order: ${Math.min(index, 8)}`}>
-  <Heading>{single ? title : <a class="card-link" href={`/cards/${card.id}`}>{title}</a>}</Heading>
+  <Heading>{linked ? <a class="card-link" href={`/cards/${card.id}`}>{title}</a> : title}</Heading>
   <Content />
   <p class="card-meta">
     <span class="card-type">{type}</span> · <time datetime={date.toISOString().slice(0, 10)}>{day}</time>

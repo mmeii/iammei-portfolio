@@ -1,6 +1,6 @@
 // Asks a few questions and writes a new card. Run with: npm run card
 import { existsSync } from 'node:fs';
-import { writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -73,10 +73,13 @@ console.log('Words. Each line is a paragraph. Press Enter on an empty line to fi
 const words = [];
 for (let line = await ask('> '); line; line = await ask('> ')) words.push(line);
 
-const link = await ask('Link (Enter to skip): ');
+const typed = await ask('Link (Enter to skip): ');
+// A link typed without https:// would not work.
+const link = typed && !/^(https?:\/\/|mailto:|\/)/i.test(typed) ? `https://${typed}` : typed;
 
 let picture = '';
-for (;;) {
+// An app tile shows no picture, so only ask for other cards.
+while (!(type === 'toy' && link)) {
   const source = cleanPath(await ask('Picture, drag it here (Enter to skip): '));
   if (!source) break;
   try {
@@ -89,11 +92,31 @@ for (;;) {
     console.log(`Couldn't add that picture: ${error.message}`);
   }
 }
+// A toy with a link is an app: it gets a tile on the shelf instead of a card.
+let app = '';
+if (type === 'toy' && link) {
+  const icon = (await ask('Icon, an emoji or a drawing name from stickers (Enter for ✨): ')) || '✨';
+  const tag = await ask('Tag, such as 2027 (Enter to skip): ');
+  const colors = ['#ffd3e2', '#f3d9b8', '#cdeccf', '#d9d2ff', '#ffe58f', '#c6e8f5', '#ffcfc2', '#e3ecb5'];
+  const folder = new URL('src/content/cards/', root);
+  const files = await Promise.all((await readdir(folder)).map((file) => readFile(new URL(file, folder), 'utf8')));
+  const count = files.filter((text) => /^url:/m.test(text)).length;
+  app = [
+    `url: ${JSON.stringify(link)}`,
+    `icon: ${JSON.stringify(icon)}`,
+    `color: '${colors[count % colors.length]}'`,
+    words.length && `blurb: ${JSON.stringify(words.join(' '))}`,
+    tag && `tag: ${JSON.stringify(tag)}`,
+  ]
+    .filter(Boolean)
+    .map((line) => `${line}\n`)
+    .join('');
+}
 rl.close();
 
-const body = [picture, ...words, link && `[Take a look](<${link}>)`].filter(Boolean).join('\n\n');
+const body = app ? '' : [picture, ...words, link && `[Take a look](<${link}>)`].filter(Boolean).join('\n\n');
 const card = freeFile('src/content/cards/', name, 'md');
-await writeFile(card, `---\ntitle: ${JSON.stringify(title)}\ntype: ${type}\ndate: ${today}\n---\n\n${body}\n`);
+await writeFile(card, `---\ntitle: ${JSON.stringify(title)}\ntype: ${type}\ndate: ${today}\n${app}---\n\n${body}\n`);
 
 console.log(`\nMade ${fileURLToPath(card)}`);
 console.log('See it with: npm run dev');

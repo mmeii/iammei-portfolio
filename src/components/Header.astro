@@ -7,20 +7,24 @@ import { SAYINGS } from '../data/constants';
     <img src="https://github.com/mmeii.png?size=240" alt="" width="112" height="112" />
   </button>
   <div>
-    <h1>Hi, I'm Mei</h1>
-    <div class="bubble" id="bubble">
-      <!-- The tail: its fill hides the bubble's border where the two join. -->
-      <svg class="tail" viewBox="0 0 16 24" aria-hidden="true"><path class="tail-fill" d="M14.5 2 3 12l11.5 10H17V2Z" />
-        <path class="tail-line" d="M14.5 2 3 12l11.5 10" /></svg>
-      <!-- Every line sits invisibly in the same spot, so the bubble never changes size. -->
-      {SAYINGS.map(({ text }) => <span class="sizer" aria-hidden="true">{text}</span>)}
-      <span aria-hidden="true" id="typed">{SAYINGS[0].text}</span>
-      <span class="sr-only" aria-live="polite" id="spoken"></span>
-      <span class="pop" aria-hidden="true" id="pop"></span>
+    <h1>Hi, I'm Mei!</h1>
+    <!-- The bubble takes the tagline's place while the avatar is talking. -->
+    <div class="say">
+      <p class="tagline">I turn random ideas into tiny web apps. Will debug for tiramisu.</p>
+      <div class="bubble" id="bubble">
+        <!-- The tail: its fill hides the bubble's border where the two join. -->
+        <svg class="tail" viewBox="0 0 16 24" aria-hidden="true"><path class="tail-fill" d="M14.5 2 3 12l11.5 10H17V2Z" />
+          <path class="tail-line" d="M14.5 2 3 12l11.5 10" /></svg>
+        <!-- Every line sits invisibly in the same spot, so the bubble never changes size. -->
+        {SAYINGS.map(({ text }) => <span class="sizer" aria-hidden="true">{text}</span>)}
+        <span aria-hidden="true" id="typed">{SAYINGS[0].text}</span>
+        <span class="sr-only" aria-live="polite" id="spoken"></span>
+        <span class="pop" aria-hidden="true" id="pop"></span>
+      </div>
     </div>
   </div>
-  <button type="button" class="sticker theme-toggle" id="themeToggle"></button>
 </header>
+<button type="button" class="sticker theme-toggle" id="themeToggle"></button>
 
 <script>
   import { SAYINGS } from '../data/constants';
@@ -33,8 +37,11 @@ import { SAYINGS } from '../data/constants';
   const typed = document.getElementById('typed')!;
   const spoken = document.getElementById('spoken')!;
   const pop = document.getElementById('pop')!;
-  let line = 0;
+  // Starts before the first line, so the first tap says it.
+  let line = -1;
   let typing = 0;
+  let hiding = 0;
+  const bubble = document.getElementById('bubble')!;
 
   const speak = () => {
     line = (line + 1) % SAYINGS.length;
@@ -42,6 +49,11 @@ import { SAYINGS } from '../data/constants';
     spoken.textContent = text;
     pop.innerHTML = sticker ? STICKERS[sticker as keyof typeof STICKERS] : '';
     clearInterval(typing);
+
+    // The bubble only shows while it has something to say.
+    bubble.classList.add('said');
+    clearTimeout(hiding);
+    hiding = window.setTimeout(() => bubble.classList.remove('said'), 4000);
 
     if (reduceMotion.matches) {
       typed.textContent = text;
@@ -63,7 +75,7 @@ import { SAYINGS } from '../data/constants';
     if (event.pointerType === 'mouse') speak();
   });
   avatar.addEventListener('click', speak);
-  document.getElementById('bubble')!.addEventListener('click', speak);
+  bubble.addEventListener('click', speak);
 
   const root = document.documentElement;
   const button = document.getElementById('themeToggle')!;
