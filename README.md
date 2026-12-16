@@ -27,6 +27,16 @@ A `toy` card with a link is an app: it shows as a tile under "Things to play wit
 
 Every other card also gets its own page at `/cards/<file-name>`, listed in the sitemap automatically. Renaming a file changes its address.
 
+## Tiny problems
+
+The box on the home page saves what visitors send in Cloudflare KV. Read it with:
+
+```bash
+npm run problems
+```
+
+It needs you to be signed in with `npx cf auth login`. Add `-- --local` to read what you sent while running `npm run dev`.
+
 ## License
 
 [MIT](LICENSE)

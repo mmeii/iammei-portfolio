@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import Layout from '../layouts/Layout.astro';
 import Shelf from '../components/Shelf.astro';
+import TinyProblem from '../components/TinyProblem.astro';
 import { STICKERS } from '../data/stickers';
 
 const cards = (await getCollection('cards')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -25,8 +26,9 @@ const gap = (columns: number) => (columns - (cells % columns)) % columns;
 
   <main>
     {apps.length > 0 && <Shelf apps={apps} />}
+    <TinyProblem />
 
-    <h2 class="board-title">Lately</h2>
+    <h2 class="board-title">Pinned up</h2>
     <ul class="board">
       {board.map((card, index) => <Card card={card} featured={card === featured} index={index} />)}
       <!-- Fills the end of the last row, only where there is room left over. -->

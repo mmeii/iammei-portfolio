@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "deploy": "cf deploy",
     "card": "node scripts/new-card.js",
+    "problems": "node scripts/problems.js",
     "generate-types": "cf workers types"
   },
   "devDependencies": {

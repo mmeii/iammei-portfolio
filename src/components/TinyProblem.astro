@@ -1,0 +1,180 @@
+---
+import { STAMPS, THUMBS_UP } from '../data/stickers';
+---
+
+<section class="ask" aria-label="Ideas">
+  <form class="problem" id="problem-form" method="post" action="/api/problem">
+    <span class="stamp-spot" aria-hidden="true">
+      <span class="stamp" style={`background: ${STAMPS[0].color}`} set:html={STAMPS[0].drawing} />
+    </span>
+    <h2><label for="problem">What’s bugging you lately?</label></h2>
+    <p>Got a tiny problem? I might build it.</p>
+    <textarea id="problem" name="problem" rows="3" maxlength="500" placeholder="My plants keep dying…" required></textarea>
+    <label class="sr-only" for="from">Name or email, optional</label>
+    <input id="from" name="from" maxlength="100" autocomplete="off" placeholder="From: (optional)" />
+    <!-- Left empty by people; see the note where it is checked. -->
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button type="submit" class="sticker">Mail it</button>
+    <p class="ask-status" role="status"></p>
+    <p class="ask-small">Just between us. Every letter earns a stamp.</p>
+  </form>
+
+  <div class="jar">
+    <h2>Idea jar</h2>
+    <div class="stand">
+      <button type="button" id="draw" aria-label="Pull an idea from the jar">
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <path class="glass" d="M58 46h84v12c0 8 32 14 32 38v88q0 26-26 26H52q-26 0-26-26V96c0-24 32-30 32-38z"/>
+          <g class="slips" stroke="#1f1a17" stroke-width="2" stroke-linejoin="round">
+          <g transform="translate(34 181) rotate(-8 15 11)"><path fill="#ffd3e2" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(70 184) rotate(6 15 11)"><path fill="#ffdf8a" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(108 182) rotate(-5 15 11)"><path fill="#d9d2ff" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(136 178) rotate(14 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(46 162) rotate(16 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(86 163) rotate(-14 15 11)"><path fill="#ffd5ce" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(122 160) rotate(9 15 11)"><path fill="#ffdf8a" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(36 142) rotate(-20 15 11)"><path fill="#d9d2ff" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(68 144) rotate(7 15 11)"><path fill="#ffd3e2" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          <g transform="translate(106 141) rotate(-8 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+          </g>
+          <path class="shine" d="M41 100v66"/>
+          <rect class="lid" x="50" y="22" width="100" height="26" rx="8"/>
+          <path class="twine" d="M58 58h84M142 58l14 17M142 58l3 22"/>
+          <rect class="tag" x="62" y="66" width="76" height="28" rx="6" transform="rotate(-3 100 80)"/>
+          <path class="star" d="M100 70l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" />
+        </svg>
+      </button>
+    </div>
+    <div class="slip-space">
+      <div class="slip">
+        <p class="idea" role="status">Give it a tap and see what falls out.</p>
+        <button type="button" class="vote" hidden><Fragment set:html={THUMBS_UP} /><span></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { IDEAS } from '../data/constants';
+  import { STAMPS } from '../data/stickers';
+  import { deck } from '../lib/deck';
+
+  const nextIdea = deck('ideas', IDEAS.length);
+  const idea = document.querySelector('.idea')!;
+  const draw = document.getElementById('draw')!;
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const random = (min: number, max: number) => min + Math.random() * (max - min);
+  const slip = document.querySelector('.slip')!;
+  const vote = document.querySelector<HTMLButtonElement>('.vote')!;
+  const votes = vote.querySelector('span')!;
+
+  // A random name for this browser, so it gets one vote for each idea.
+  let voter: string = crypto.randomUUID();
+  const voted = new Set<string>();
+  try {
+    voter = localStorage.getItem('voter') ?? voter;
+    localStorage.setItem('voter', voter);
+    for (const words of JSON.parse(localStorage.getItem('voted') ?? '[]')) voted.add(words);
+  } catch {}
+
+  const show = (total: number, mine: boolean) => {
+    // Just the thumb until someone votes: a zero reads as if nobody likes it.
+    votes.textContent = total ? String(total) : '';
+    vote.setAttribute('aria-pressed', String(mine));
+    vote.setAttribute('aria-label', total ? `I like this idea. Votes: ${total}` : 'I like this idea');
+    vote.hidden = false;
+  };
+
+  const showVotes = async (words: string) => {
+    vote.hidden = true;
+    const response = await fetch(`/api/vote?idea=${encodeURIComponent(words)}`).catch(() => null);
+    // Another idea may have been pulled while this one was loading.
+    if (!response?.ok || idea.textContent !== words) return;
+    show((await response.json()).votes, voted.has(words));
+  };
+
+  vote.addEventListener('click', async () => {
+    const words = idea.textContent!;
+    if (voted.has(words)) return;
+    const body = new FormData();
+    body.set('idea', words);
+    body.set('voter', voter);
+    const response = await fetch('/api/vote', { method: 'POST', body }).catch(() => null);
+    if (!response?.ok) return;
+    const { votes: total } = await response.json();
+    voted.add(words);
+    try {
+      localStorage.setItem('voted', JSON.stringify([...voted]));
+    } catch {}
+    if (idea.textContent === words) show(total, true);
+  });
+
+  // The jar shakes (see the styles) and the papers in it hop.
+  const rattle = () => {
+    for (const paper of draw.querySelectorAll('.slips > g')) {
+      paper.animate(
+        { translate: ['0 0', `${random(-12, 12)}px ${random(-70, -20)}px`, '0 0'], rotate: ['0deg', `${random(-12, 12)}deg`, '0deg'] },
+        { duration: random(450, 700), easing: 'ease-out' },
+      );
+    }
+  };
+
+  draw.addEventListener('click', () => {
+    if (!reduceMotion.matches) rattle();
+    idea.textContent = IDEAS[nextIdea()];
+    showVotes(idea.textContent);
+    // Start the shake and the slip again, even if the last ones are still going.
+    for (const element of [draw, slip]) {
+      element.classList.remove('drawn');
+      void (element as HTMLElement).offsetWidth;
+      element.classList.add('drawn');
+    }
+  });
+
+  const form = document.getElementById('problem-form') as HTMLFormElement;
+  const status = form.querySelector('.ask-status')!;
+  const send = form.querySelector('button')!;
+
+  // Each message sent earns the next stamp. How far you are is saved in the browser.
+  const stamp = form.querySelector<HTMLElement>('.stamp')!;
+  let earned = 0;
+  try {
+    earned = Math.min(Number(localStorage.getItem('stamps')) || 0, STAMPS.length - 1);
+  } catch {}
+
+  const stickOn = () => {
+    stamp.style.background = STAMPS[earned].color;
+    stamp.innerHTML = STAMPS[earned].drawing;
+  };
+  stickOn();
+
+  // Returns what to say about the new stamp.
+  const collect = () => {
+    if (earned === STAMPS.length - 1) return 'Your stamp set is complete!';
+    earned++;
+    try {
+      localStorage.setItem('stamps', String(earned));
+    } catch {}
+    stickOn();
+    if (!reduceMotion.matches) {
+      stamp.animate({ scale: [2.2, 0.9, 1], rotate: ['-25deg', '4deg', '0deg'], opacity: [0, 1, 1] }, { duration: 500, easing: 'ease-in' });
+    }
+    return `New stamp: ${STAMPS[earned].name}!`;
+  };
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    send.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const { message } = await response.json();
+      // Keep the words if it failed, so nothing has to be typed twice.
+      status.textContent = response.ok ? `${message} ${collect()}` : message;
+      if (response.ok) form.reset();
+    } catch {
+      status.textContent = 'That didn’t send. Try again?';
+    }
+    send.disabled = false;
+  });
+</script>

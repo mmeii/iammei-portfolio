@@ -70,6 +70,22 @@ export const SAYINGS = [
   { text: 'Hi! Thanks for stopping by.', sticker: 'cupcake' },
 ];
 
+// The idea jar deals these in a random order. Edit freely.
+export const IDEAS = [
+  'A button that decides what’s for dinner',
+  'A tracker for which plant is thirsty',
+  'A tiramisu rating diary',
+  'A timer named after how long my coffee stays warm',
+  'A “should I buy it?” coin flip with opinions',
+  'A list of shows I keep meaning to watch',
+  'A polite excuse generator for leaving early',
+  'A dog name picker',
+  'A boba order randomizer',
+  'A page that tells me if it’s Friday yet',
+  'A tiny calculator for splitting the bill',
+  'A packing list that remembers the charger',
+];
+
 // 2027 apps still being built, named on the shelf's "coming soon" tile.
 // Delete each one as it goes live; an empty list hides the tile.
 export const COMING_SOON = ['Word of the Year', 'Savings tracker', 'Vision board', 'Year of the Goat'];

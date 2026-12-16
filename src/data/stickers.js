@@ -77,3 +77,65 @@ export const APP_ICONS = {
     '<ellipse cx="22" cy="19" rx="12" ry="3" fill="#6b3f24"/><path d="M17 12q-4-4 0-9M27 12q-4-4 0-9" fill="none" stroke="#6b3f24" stroke-width="2.5" stroke-linecap="round"/><path d="M16 29q2 2 4 0M25 29q2 2 4 0M20 34q2.5 2.5 5 0" fill="none" stroke="#1f1a17" stroke-width="2" stroke-linecap="round"/>',
   ),
 };
+
+// The vote button on an idea from the jar.
+export const THUMBS_UP = art(
+  '<path d="M14 21l8-4 4-12c5-2 9 2 7 8l-1 6h9c5 0 5 7 2 8 3 2 2 7-1 8 2 2 1 7-3 7H22l-8-3z" fill="#ffd9a8"/><rect x="4" y="20" width="11" height="22" rx="3" fill="#c9d8ff"/>',
+  '<path d="M41 27h-7M40 35h-7" fill="none" stroke="#8a5230" stroke-width="2" stroke-linecap="round"/><circle cx="9.5" cy="36" r="2" fill="#1f1a17"/>',
+);
+
+const INK = '#1f1a17';
+const dots = (x1, x2, y) => `<circle cx="${x1}" cy="${y}" r="1.8" fill="${INK}"/><circle cx="${x2}" cy="${y}" r="1.8" fill="${INK}"/>`;
+const line = (d, width = 2, color = INK) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+// Stamps for the postcard. It starts with the first; each message sent earns the next.
+export const STAMPS = [
+  {
+    name: 'rubber duck',
+    color: '#c6e8f5',
+    drawing: art(
+      '<path d="M6 30q2 13 18 13t19-12q1-6-3-8-4 4-10 3 4-4 3-10a9.5 9.5 0 0 0-19 1q0 6 4 9-6 2-12 4z" fill="#ffd33d"/><path d="M15 15l-9 2q1 5 10 4z" fill="#ff9d3b"/>',
+      `<circle cx="20" cy="13" r="1.8" fill="${INK}"/>` + line('M22 32q6 5 13 0'),
+    ),
+  },
+  {
+    name: 'goat',
+    color: '#f3d9b8',
+    drawing: art(
+      '<path d="M13 15Q4 14 5 24q6 2 11-3zM35 15q9-1 8 9-6 2-11-3z" fill="#e8c393"/><path d="M17 13Q12 3 19 3q1 6 5 8zM31 13q5-10-2-10-1 6-5 8z" fill="#b5763f"/><path d="M12 21q0-12 12-12t12 12q0 9-6 15-6 7-12 0-6-6-6-15z" fill="#fff6e6"/>',
+      dots(18.5, 29.5, 21) + '<ellipse cx="24" cy="32" rx="7" ry="5" fill="#ffc9c0"/>' + dots(21.5, 26.5, 31) + line('M21 35q3 2 6 0', 1.6) + line('M24 40v5', 3, '#b5763f'),
+    ),
+  },
+  {
+    name: 'droopy plant',
+    color: '#ffe9b8',
+    drawing: art(
+      '<path d="M13 29h22l-3 15H16z" fill="#d9825b"/><path d="M24 29q1-14-5-18-9-4-14 6 9 4 13-2 6 4 6 14zM25 24q3-12 12-11 8 2 7 14-8-1-8-9-7-1-11 6z" fill="#9bc267"/>',
+      line('M19 36q2-2 3 0M27 36q2-2 3 0M22 41q2-2 5 0'),
+    ),
+  },
+  {
+    name: 'grumpy cloud',
+    color: '#d9d2ff',
+    drawing: art(
+      '<path d="M13 33a9 9 0 0 1-1-18 12 12 0 0 1 22-3 10.5 10.5 0 0 1 2 21z" fill="#fff"/>',
+      line('M15 19l7 3M33 19l-7 3') + dots(19, 29, 25) + line('M20 31q4-3 8 0') + line('M16 38l-2 5M25 38l-2 5M34 38l-2 5', 3, '#4d7fc4'),
+    ),
+  },
+  {
+    name: 'lost sock',
+    color: '#ffd3e2',
+    drawing: art(
+      '<path d="M17 6h16v19q0 5-4 8l-9 8q-6 4-11-1t1-11l7-6z" fill="#cdeccf"/>',
+      '<path d="M17 6h16v6H17z" fill="#e8434f"/>' + line('M17 17h16M17 22h16', 3, '#fff') + dots(19, 27, 27) + `<ellipse cx="23" cy="32" rx="2" ry="2.5" fill="${INK}"/>`,
+    ),
+  },
+  {
+    name: 'tangled yarn',
+    color: '#cdeccf',
+    drawing: art(
+      '<circle cx="22" cy="22" r="16" fill="#ff9fbd"/>',
+      line('M9 15q13 3 25 17M13 9q14 6 24 17M7 24q11 1 19 13M11 33q7-12 26-18M19 37q5-15 18-13', 1.8, '#c4486f') + line('M34 33q10 4 4 9t-10 0q-3-3 2-3', 2.5, '#c4486f'),
+    ),
+  },
+];

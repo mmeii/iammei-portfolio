@@ -330,7 +330,10 @@ button.sticker:active {
 
 .shelf-section h2,
 .board-title {
+  width: fit-content;
   margin-bottom: 20px;
+  padding-bottom: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 5q6-5 12 0t12 0' fill='none' stroke='%23faad15' stroke-width='3'/%3E%3C/svg%3E") bottom / 24px 10px repeat-x;
 }
 
 .shelf {
@@ -342,19 +345,31 @@ button.sticker:active {
   list-style: none;
 }
 
+/* A tear-off ticket: a notch at each end of a dotted line. */
 .tile {
+  --stub: 48px;
   position: relative;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 30px 16px 16px;
-  border: 4px solid #fff;
-  border-radius: 18px;
+  padding: 20px calc(var(--stub) + 14px) 20px 22px;
+  border-radius: 12px;
   background: #fff;
   color: #1f1a17;
-  box-shadow: 4px 4px 0 var(--shadow);
+  mask:
+    radial-gradient(circle 11px at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
   rotate: -1.2deg;
   transition: rotate 0.2s ease, translate 0.2s ease;
+}
+
+.tile::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  right: calc(var(--stub) - 1px);
+  border-left: 3px dashed rgba(31, 26, 23, 0.4);
 }
 
 .tile:nth-child(even) {
@@ -382,7 +397,7 @@ button.sticker:active {
 
 .tile-arrow {
   position: absolute;
-  right: 12px;
+  right: 16px;
   top: 50%;
   translate: 0 -50%;
   font-weight: 700;
@@ -401,9 +416,9 @@ button.sticker:active {
 
 .tile-tag {
   position: absolute;
-  top: -12px;
-  right: -8px;
-  padding: 2px 9px;
+  top: 6px;
+  right: 60px;
+  padding: 1px 8px;
   border: 2px solid #1f1a17;
   border-radius: 999px;
   background: var(--accent);
@@ -418,38 +433,334 @@ button.sticker:active {
   color: var(--muted);
 }
 
-/* Two small tiles to a row on phones, so eight apps don't push the cards far down. */
 @media (max-width: 520px) {
-  .shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .tile {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    padding: 14px 12px;
-  }
-
-  .tile-icon {
-    width: 40px;
-  }
-
   /* With more than four apps, names alone keep the shelf short. */
   .shelf-many p {
     display: none;
-  }
-
-  .tile-arrow {
-    top: 12px;
-    translate: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tile {
     transition: none;
+  }
+}
+
+/* The tiny problem box is an airmail postcard. The idea jar stands on a shelf beside it. */
+.ask {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  align-items: start;
+  gap: 40px;
+  margin-bottom: 64px;
+}
+
+/* Paper stays light in both themes, like the cards. */
+.problem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 26px 24px;
+  border: 12px solid transparent;
+  border-image: repeating-linear-gradient(135deg, #e8776b 0 14px, #fff 14px 22px, #7ea6d9 22px 36px, #fff 36px 44px) 12;
+  background: #fff;
+  color: #1f1a17;
+  box-shadow: 0 6px 16px rgba(60, 40, 20, 0.16);
+  rotate: -0.8deg;
+}
+
+/* Straightens like the cards, and stays that way while you write. */
+.problem {
+  transition: rotate 0.2s ease, translate 0.2s ease;
+}
+
+.problem:hover,
+.problem:focus-within {
+  rotate: 0deg;
+  translate: 0 -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem {
+    transition: none;
+  }
+}
+
+[data-theme='dark'] .problem {
+  background: #f3eadb;
+}
+
+.problem h2,
+.problem h2 + p {
+  max-width: calc(100% - 84px);
+}
+
+.stamp-spot {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  filter: drop-shadow(1px 2px 3px rgba(60, 40, 20, 0.4));
+  rotate: 5deg;
+}
+
+/* The holes around the edge make the white border look perforated. */
+.stamp {
+  display: flex;
+  align-items: center;
+  width: 70px;
+  height: 84px;
+  padding: 7px;
+  border: 0 solid #fff;
+  background-clip: content-box !important;
+  box-shadow: inset 0 0 0 7px #fff;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle, #0000 4px, #000 4.5px) -7px -7px / 14px 14px;
+}
+
+.stamp svg {
+  width: 100%;
+}
+
+.problem p {
+  margin: 0;
+}
+
+/* Ruled lines to write on */
+.problem textarea,
+.problem input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 1.05rem/32px 'DM Sans', system-ui, sans-serif;
+}
+
+.problem textarea {
+  height: 96px;
+  resize: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='32'%3E%3Ccircle cx='2' cy='30' r='1.5' fill='%238a817b'/%3E%3C/svg%3E");
+  background-attachment: local;
+}
+
+.problem input {
+  border-bottom: 3px dotted #8a817b;
+}
+
+.problem ::placeholder {
+  color: #6b5f57;
+  font-weight: 400;
+}
+
+.problem :focus-visible {
+  outline-color: #1f1a17;
+}
+
+.problem .ask-small {
+  font-size: 0.85rem;
+  color: #6b5f57;
+}
+
+.problem button {
+  margin-top: 8px;
+  background: var(--accent);
+  color: #1f1a17;
+  box-shadow: 4px 4px 0 #1f1a17;
+  rotate: 2deg;
+}
+
+.problem .trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+}
+
+.ask-status:empty {
+  display: none;
+}
+
+.jar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.jar h2 {
+  font-size: 1.5rem;
+}
+
+/* The wooden shelf holds still while the jar on it shakes. */
+.stand {
+  width: min(300px, 100%);
+  border-bottom: 12px solid #b5763f;
+  border-radius: 6px;
+  box-shadow: 0 6px 0 #8a5230;
+}
+
+#draw {
+  display: block;
+  width: 70%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: scale 0.2s ease;
+}
+
+#draw:hover {
+  scale: 1.04;
+}
+
+.jar svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.jar .glass {
+  fill: rgba(190, 225, 240, 0.28);
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.jar .shine {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.jar .lid {
+  fill: var(--accent);
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+.jar .twine {
+  fill: none;
+  stroke: #b5763f;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.jar .tag {
+  fill: #fff;
+  stroke: #1f1a17;
+  stroke-width: 2;
+}
+
+.jar .star {
+  fill: var(--accent);
+}
+
+.slip {
+  position: relative;
+  margin-top: 30px; /* room for the thumbs-up, clear of the shelf */
+  max-width: 300px;
+}
+
+/* Room for a three-line idea, so nothing around it moves when one is pulled. */
+.slip-space {
+  min-height: 9.5em;
+}
+
+.idea {
+  margin: 0;
+}
+
+/* Keyboard focus lights up the glass instead of boxing the jar in. */
+.jar #draw:focus-visible {
+  outline: none;
+}
+
+#draw:focus-visible .glass {
+  stroke: var(--accent);
+  stroke-width: 9;
+}
+
+/* The thumbs-up sits on the slip's top corner */
+.vote {
+  position: absolute;
+  top: -18px;
+  right: -26px;
+  padding: 3px 10px;
+  border: 2px solid #1f1a17;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f1a17;
+  box-shadow: 2px 2px 0 #1f1a17;
+  font: 700 0.85rem 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.vote {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vote span:empty {
+  display: none;
+}
+
+.vote svg {
+  width: 26px;
+  height: 26px;
+}
+
+.vote[hidden] {
+  display: none;
+}
+
+.vote[aria-pressed='true'] {
+  background: var(--accent);
+  cursor: default;
+}
+
+/* A pulled idea comes out on a slip of paper */
+.slip.drawn {
+  padding: 22px 24px 16px;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f1a17;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(60, 40, 20, 0.2);
+  rotate: -1.5deg;
+  animation: slip 0.45s 0.25s both cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+#draw.drawn {
+  animation: shake 0.45s ease;
+}
+
+@keyframes shake {
+  20% { rotate: -7deg; }
+  45% { rotate: 6deg; }
+  70% { rotate: -3deg; }
+}
+
+@keyframes slip {
+  from {
+    opacity: 0;
+    translate: 0 -40px;
+    scale: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #draw,
+  .slip.drawn {
+    animation: none;
   }
 }
 
@@ -546,9 +857,12 @@ button.sticker:active {
 }
 
 /* Now: a sticky note */
+/* Torn along the bottom */
 .card-now {
   background: #ffdf8a;
   min-height: 210px;
+  padding-bottom: 44px;
+  clip-path: polygon(0 0, 100% 0, 100% 93%, 96% 98%, 91% 94%, 85% 99%, 79% 95%, 72% 100%, 66% 95%, 59% 99%, 52% 94%, 45% 99%, 38% 95%, 31% 100%, 24% 95%, 17% 99%, 11% 94%, 5% 99%, 0 95%);
 }
 
 /* A strip of tape, for the note and the photo */
@@ -606,7 +920,7 @@ button.sticker:active {
 /* Find: a ticket, with a notch bitten out of each side */
 .card-find {
   background: #ffd5ce;
-  border-radius: 14px;
+  border-radius: 80px 14px;
   padding-inline: 38px;
 }
 
@@ -833,4 +1147,20 @@ a.sticker {
   .card {
     transition: none;
   }
+}
+
+/* The empty spot is a dashed circle. */
+.filler {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  align-self: center;
+  justify-self: center;
+  border-radius: 50%;
+}
+
+/* Outlines would be cut off by the notches and the torn edge, so they go inside. */
+.tile:has(.card-link:focus-visible),
+.card-now:has(.card-link:focus-visible) {
+  outline-offset: -8px;
 }
