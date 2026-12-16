@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import Card from '../../components/Card.astro';
 import Footer from '../../components/Footer.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
 import Layout from '../../layouts/Layout.astro';
 import { plainWords } from '../../lib/words';
 
@@ -13,9 +14,12 @@ if (card.data.url) return Astro.redirect(card.data.url, 301);
 // Used for search results and link previews.
 const words = plainWords(card.body);
 const description = words.length > 155 ? `${words.slice(0, 154).replace(/\s+\S*$/, '')}…` : words;
+// A card with a picture shows it in link previews.
+const image = card.body?.match(/<img[^>]*\ssrc="([^"]+)"|!\[[^\]]*\]\(([^)\s]+)/)?.slice(1).find(Boolean);
 ---
 
-<Layout title={`${card.data.title} | Mei`} shareTitle={card.data.title} description={description || undefined}>
+<Layout title={`${card.data.title} | Mei`} shareTitle={card.data.title} description={description || undefined} image={image}>
+  <ThemeToggle />
   <main class="single">
     <a class="sticker" href="/">← Back to the board</a>
     <ul class="board"><Card card={card} single /></ul>

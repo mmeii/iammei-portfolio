@@ -11,6 +11,7 @@
   --toy: #c9d8ff;
   --find: #ffc9c0;
   --photo: #e4d0f5;
+  color-scheme: light;
 }
 
 [data-theme='dark'] {
@@ -20,6 +21,7 @@
   --muted: #c4b6a8;
   --shadow: #000000;
   --ring: #faad15;
+  color-scheme: dark;
 }
 
 * {
@@ -50,7 +52,8 @@ body::after {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   margin: 0;
   font-family: 'Bricolage Grotesque', system-ui, sans-serif;
   line-height: 1.15;
@@ -123,6 +126,41 @@ img {
   border-radius: 50%;
   box-shadow: 4px 4px 0 var(--shadow);
   transform: rotate(-4deg);
+}
+
+/* Says the avatar can be tapped. */
+.wave {
+  position: absolute;
+  right: -8px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #1f1a17;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave {
+    transform-origin: 70% 80%;
+    animation: wave 1.2s ease-in-out 0.8s 2;
+  }
+}
+
+@keyframes wave {
+  20%,
+  60% {
+    rotate: 18deg;
+  }
+
+  40%,
+  80% {
+    rotate: -10deg;
+  }
 }
 
 /* Speech bubble that appears where the tagline is, so nothing below is covered. */
@@ -225,6 +263,12 @@ img {
   .intro img {
     width: 76px;
     height: 76px;
+  }
+
+  .wave {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
   }
 
   .bubble {
@@ -447,6 +491,10 @@ button.sticker:active {
   font-size: 1.8rem;
 }
 
+.card h3 {
+  font-size: 1.35rem;
+}
+
 /* The outline goes around the whole tile or card, since all of it can be clicked. */
 .card-link:focus-visible {
   outline: none;
@@ -531,7 +579,7 @@ button.sticker:active {
 }
 
 .card-note h1,
-.card-note h2 {
+.card-note h3 {
   line-height: 28px;
 }
 
@@ -589,7 +637,7 @@ button.sticker:active {
     grid-column: span 2;
   }
 
-  .card-featured h2 {
+  .card-featured h3 {
     font-size: 1.8rem;
   }
 }
@@ -606,7 +654,7 @@ footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 16px;
   margin-top: 80px;
 }
@@ -615,6 +663,33 @@ footer nav {
   display: flex;
   gap: 20px;
   font-weight: 700;
+}
+
+/* Tall enough to tap comfortably. */
+footer nav a {
+  padding-block: 8px;
+}
+
+.luck {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Keeps its line before the first wish, so nothing jumps. */
+.luck p {
+  min-height: 1.6em;
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .luck {
+    align-items: flex-start;
+    margin-left: 0;
+  }
 }
 
 .burst {

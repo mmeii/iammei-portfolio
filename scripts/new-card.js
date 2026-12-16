@@ -50,11 +50,12 @@ async function addPicture(source, name) {
   if (!extension) throw new Error(`${format} pictures don't show in browsers. Save it as a JPG first.`);
 
   const file = freeFile('public/', name, extension);
-  await sharp(source, { animated: true })
+  const info = await sharp(source, { animated: true })
     .autoOrient()
     .resize({ width: 1200, withoutEnlargement: true })
     .toFile(fileURLToPath(file));
-  return file;
+  // An animation reports all its frames stacked, so take the height of one.
+  return { file, width: info.width, height: info.pageHeight ?? info.height };
 }
 
 let type;
@@ -83,10 +84,10 @@ while (!(type === 'toy' && link)) {
   const source = cleanPath(await ask('Picture, drag it here (Enter to skip): '));
   if (!source) break;
   try {
-    const file = await addPicture(source, name);
+    const { file, width, height } = await addPicture(source, name);
     const fileName = file.pathname.split('/').pop();
-    const alt = (await ask('What does the picture show? ')).replace(/[[\]]/g, '') || title;
-    picture = `![${alt}](/${fileName})`;
+    const alt = ((await ask('What does the picture show? ')) || title).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    picture = `<p><img src="/${fileName}" alt="${alt}" width="${width}" height="${height}"></p>`;
     break;
   } catch (error) {
     console.log(`Couldn't add that picture: ${error.message}`);

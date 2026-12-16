@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { card, featured = false, index = 0, single = false } = Astro.props;
-const Heading = single ? 'h1' : 'h2';
+const Heading = single ? 'h1' : 'h3';
 const { title, type, date } = card.data;
 const { Content } = await render(card);
 // A short card is read in full on the board, so only longer ones link to their page.

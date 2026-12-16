@@ -12,7 +12,7 @@ export const WISHES = [
   'May a friendly dog say hello',
 ];
 
-// What the avatar says. The first line shows on load; each hover or tap moves on.
+// What the avatar says. Each hover or tap says the next line.
 // `sticker` names a drawing in stickers.js that pops up with the line.
 export const SAYINGS = [
   { text: 'Welcome to my corner of the internet.' },

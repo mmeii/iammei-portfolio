@@ -5,6 +5,7 @@ import { SAYINGS } from '../data/constants';
 <header class="intro">
   <button type="button" class="avatar" id="avatar" aria-label="Hear something from Mei">
     <img src="https://github.com/mmeii.png?size=240" alt="" width="112" height="112" />
+    <span class="wave" aria-hidden="true">👋</span>
   </button>
   <div>
     <h1>Hi, I'm Mei!</h1>
@@ -24,7 +25,6 @@ import { SAYINGS } from '../data/constants';
     </div>
   </div>
 </header>
-<button type="button" class="sticker theme-toggle" id="themeToggle"></button>
 
 <script>
   import { SAYINGS } from '../data/constants';
@@ -76,21 +76,4 @@ import { SAYINGS } from '../data/constants';
   });
   avatar.addEventListener('click', speak);
   bubble.addEventListener('click', speak);
-
-  const root = document.documentElement;
-  const button = document.getElementById('themeToggle')!;
-
-  const render = () => {
-    const dark = root.dataset.theme === 'dark';
-    button.textContent = dark ? '☀︎' : '☾';
-    button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
-  };
-
-  button.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', root.dataset.theme);
-    render();
-  });
-
-  render();
 </script>

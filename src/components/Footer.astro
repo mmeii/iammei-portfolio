@@ -4,9 +4,10 @@
     <a href="https://github.com/mmeii" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="mailto:hello@iammei.com">hello@iammei.com</a>
   </nav>
-  <button type="button" class="sticker" id="luck">
-    <span aria-live="polite">Press for a little luck</span>
-  </button>
+  <div class="luck">
+    <p id="wish" role="status"></p>
+    <button type="button" class="sticker" id="luck">Press for a little luck</button>
+  </div>
 </footer>
 
 <script>
@@ -14,7 +15,7 @@
   import { ALWAYS, STICKERS } from '../data/stickers';
 
   const button = document.getElementById('luck')!;
-  const label = button.querySelector('span')!;
+  const wish = document.getElementById('wish')!;
   let next = 0;
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,10 +57,12 @@
       sticker.style.top = `${top}px`;
       document.body.append(sticker);
 
-      // Mostly leftwards, into the space under the cards. Each sticker gets its own
-      // slice of that space so they don't bunch up, and none leaves a narrow screen.
-      const span = Math.min(620, left + width / 2 - 30);
-      const reach = i < 15 ? -span * ((i + random(0.2, 1)) / 15) : random(20, 120);
+      // Spread over the room on both sides of the button. Each sticker gets its own
+      // slice so they don't bunch up, and none leaves a narrow screen.
+      const center = left + width / 2;
+      const before = Math.max(0, Math.min(620, center - 30));
+      const after = Math.max(0, Math.min(620, document.documentElement.clientWidth - center - 30));
+      const reach = -before + (before + after) * ((i + random(0.2, 1)) / 18);
       const height = random(130, 340);
       const size = random(0.8, 1.25);
       const spin = random(-260, 260);
@@ -84,7 +87,8 @@
   };
 
   button.addEventListener('click', () => {
-    label.textContent = WISHES[next];
+    wish.textContent = WISHES[next];
+    button.textContent = 'A little more luck';
     next = (next + 1) % WISHES.length;
     if (!reduceMotion.matches) burst();
   });
