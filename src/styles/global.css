@@ -292,12 +292,14 @@ button.sticker:active {
 
 /* The page's buttons match the speech bubble. */
 #luck,
+#share,
 .theme-toggle {
   border: 3px solid var(--text);
   box-shadow: 3px 3px 0 var(--accent);
 }
 
 #luck:active,
+#share:active,
 .theme-toggle:active {
   box-shadow: 1px 1px 0 var(--accent);
 }
@@ -723,6 +725,32 @@ footer nav a {
   min-height: 1.6em;
   margin: 0;
   font-weight: 700;
+}
+
+#day {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.luck [role='status'] {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+}
+
+.luck-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Dark words on gold, readable in both themes. */
+.luck p.golden {
+  padding: 2px 12px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #1f1a17;
 }
 
 @media (max-width: 520px) {

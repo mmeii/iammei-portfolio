@@ -29,6 +29,7 @@ import { SAYINGS } from '../data/constants';
 <script>
   import { SAYINGS } from '../data/constants';
   import { STICKERS } from '../data/stickers';
+  import { deck } from '../lib/deck';
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -37,15 +38,13 @@ import { SAYINGS } from '../data/constants';
   const typed = document.getElementById('typed')!;
   const spoken = document.getElementById('spoken')!;
   const pop = document.getElementById('pop')!;
-  // Starts before the first line, so the first tap says it.
-  let line = -1;
+  const nextLine = deck('sayings', SAYINGS.length);
   let typing = 0;
   let hiding = 0;
   const bubble = document.getElementById('bubble')!;
 
   const speak = () => {
-    line = (line + 1) % SAYINGS.length;
-    const { text, sticker } = SAYINGS[line];
+    const { text, sticker } = SAYINGS[nextLine()];
     spoken.textContent = text;
     pop.innerHTML = sticker ? STICKERS[sticker as keyof typeof STICKERS] : '';
     clearInterval(typing);
