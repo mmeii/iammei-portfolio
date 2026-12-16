@@ -735,6 +735,8 @@ button.sticker:active:enabled {
   margin: 0 auto;
   visibility: hidden;
   pointer-events: none;
+  /* Its own layer, or iPhones can leave a sliver of the last thumbs-up behind. */
+  will-change: transform;
 }
 
 .slip.drawn {
@@ -1305,5 +1307,28 @@ a.sticker {
 
   .soon span {
     text-align: center;
+  }
+}
+
+/* A small round button on phones, tucked into the corner. */
+@media (max-width: 520px) {
+  button.theme-toggle {
+    top: 12px;
+    right: 16px;
+    width: 36px;
+    min-width: 0;
+    height: 36px;
+    min-height: 0;
+    padding: 0;
+    border-width: 2px;
+    box-shadow: 2px 2px 0 var(--accent);
+    font-size: 0.9rem;
+  }
+
+  /* Still easy to tap. */
+  .theme-toggle::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
   }
 }
