@@ -7,7 +7,7 @@ import ThemeToggle from '../components/ThemeToggle.astro';
 import Layout from '../layouts/Layout.astro';
 import Shelf from '../components/Shelf.astro';
 import TinyProblem from '../components/TinyProblem.astro';
-import { STICKERS } from '../data/stickers';
+import { ALWAYS, STICKERS } from '../data/stickers';
 
 const cards = (await getCollection('cards')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const apps = cards.filter((card) => card.data.url);
@@ -32,7 +32,10 @@ const gap = (columns: number) => (columns - (cells % columns)) % columns;
       {board.map((card, index) => <Card card={card} featured={card === featured} index={index} />)}
       <!-- Fills the end of the last row, only where there is room left over. -->
       <li class:list={['filler', { 'filler-2': gap(2), 'filler-3': gap(3), 'filler-wide': gap(3) === 2 }]} aria-hidden="true">
-        <Fragment set:html={STICKERS.longdog} />
+        <span class="pup">
+          <span class="pup-heart" set:html={ALWAYS[1]} />
+          <span class="pup-dog" set:html={STICKERS.longdog} />
+        </span>
         <p>Next card is still brewing…</p>
       </li>
     </ul>
@@ -42,3 +45,14 @@ const gap = (columns: number) => (columns - (cells % columns)) % columns;
 
   <Footer />
 </Layout>
+
+<script>
+  // The waiting dog hops when pointed at or tapped.
+  const pup = document.querySelector('.pup');
+  const dog = pup?.querySelector('.pup-dog');
+  const hop = () => pup!.classList.add('hop');
+  pup?.addEventListener('pointerenter', hop);
+  pup?.addEventListener('click', hop);
+  // Ready to go again once it has landed.
+  dog?.addEventListener('animationend', () => pup!.classList.remove('hop'));
+</script>
