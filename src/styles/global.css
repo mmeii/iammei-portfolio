@@ -107,7 +107,7 @@ img {
   display: flex;
   align-items: center;
   gap: 32px;
-  margin-bottom: clamp(40px, 6vh, 56px);
+  margin-bottom: 64px;
 }
 
 .avatar {
@@ -317,7 +317,7 @@ button.sticker:active {
   display: grid;
   align-items: start;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: clamp(32px, 4vw, 48px);
+  gap: 32px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -338,8 +338,8 @@ button.sticker:active {
 
 .shelf {
   filter: drop-shadow(3px 4px 0 var(--shadow));
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   margin: 0;
   padding: 0;
@@ -348,6 +348,7 @@ button.sticker:active {
 
 /* A tear-off ticket: a notch at each end of a dotted line. */
 .tile {
+  flex: 1 1 250px;
   --stub: 48px;
   position: relative;
   display: flex;
@@ -471,9 +472,14 @@ button.sticker:active {
 /* The tiny problem box is an airmail postcard. The idea jar stands on a shelf beside it. */
 .ask {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  align-items: start;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .ask {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Paper stays light in both themes, like the cards. */
@@ -612,15 +618,15 @@ button.sticker:active {
   text-align: center;
 }
 
+/* Level with the question on the postcard */
 .jar h2 {
-  font-size: 1.5rem;
+  padding-top: 30px;
 }
 
 /* The wooden shelf holds still while the jar on it shakes. */
 .stand {
   position: relative;
-  margin-bottom: 128px; /* where the slip lands */
-  width: min(300px, 100%);
+  width: min(280px, 100%);
   border-bottom: 12px solid #b5763f;
   border-radius: 6px;
   box-shadow: 0 6px 0 #8a5230;
@@ -628,7 +634,7 @@ button.sticker:active {
 
 #draw {
   display: block;
-  width: 70%;
+  width: 64%;
   margin: 0 auto;
   padding: 0;
   border: 0;
@@ -686,11 +692,25 @@ button.sticker:active {
   fill: var(--accent);
 }
 
-/* Hangs from the shelf and grows downward, clear of the jar. Taps go
+.landing {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+}
+
+.landing .hint {
+  padding-top: 16px;
+}
+
+.landing:has(.drawn) .hint {
+  visibility: hidden;
+}
+
+/* Lands below the shelf, over the hint. Taps go
    through it to the jar, except on the thumbs-up. */
 .slip {
   position: absolute;
-  top: calc(100% + 30px); /* below the shelf, with room for the thumbs-up */
+  top: 26px; /* room for the thumbs-up, clear of the shelf */
   left: 0;
   right: 0;
   width: fit-content;
@@ -893,15 +913,13 @@ button.sticker:active {
 }
 
 /* Now: a sticky note */
-/* Torn along the bottom */
 .card-now {
   background: #ffdf8a;
   min-height: 210px;
-  padding-bottom: 44px;
-  clip-path: polygon(0 0, 100% 0, 100% 93%, 96% 98%, 91% 94%, 85% 99%, 79% 95%, 72% 100%, 66% 95%, 59% 99%, 52% 94%, 45% 99%, 38% 95%, 31% 100%, 24% 95%, 17% 99%, 11% 94%, 5% 99%, 0 95%);
 }
 
-/* A strip of tape, for the note and the photo */
+/* A strip of tape, for the featured card, the note and the photo */
+.card-now::before,
 .card-note::before,
 .card-photo::before {
   content: '';
@@ -953,30 +971,9 @@ button.sticker:active {
   background-size: 18px 18px;
 }
 
-/* Find: a ticket, with a notch bitten out of each side */
+/* Find: plain pink paper. Notches are kept for the app tickets. */
 .card-find {
   background: #ffd5ce;
-  border-radius: 14px;
-  padding-inline: 38px;
-}
-
-.card-find::before,
-.card-find::after {
-  content: '';
-  position: absolute;
-  top: calc(50% - 13px);
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--bg);
-}
-
-.card-find::before {
-  left: -13px;
-}
-
-.card-find::after {
-  right: -13px;
 }
 
 /* Photo: a polaroid, with the picture on top */
@@ -1050,7 +1047,7 @@ footer {
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  margin-top: 80px;
+  margin-top: 64px;
 }
 
 footer nav {
@@ -1106,9 +1103,18 @@ footer nav a {
 }
 
 @media (max-width: 520px) {
+  footer {
+    gap: 4px;
+  }
+
   .luck {
+    gap: 4px;
     align-items: flex-start;
     margin-left: 0;
+  }
+
+  .luck p:empty {
+    min-height: 0;
   }
 }
 
@@ -1182,14 +1188,29 @@ a.sticker {
   }
 }
 
-/* Outlines would be cut off by the notches and the torn edge, so they go inside. */
-.tile:has(.card-link:focus-visible),
-.card-now:has(.card-link:focus-visible) {
+/* Outlines would be cut off by the notches, so they go inside. */
+.tile:has(.card-link:focus-visible) {
   outline-offset: -8px;
 }
 
 @media (min-width: 361px) and (max-width: 520px) {
   body:has(.intro) {
     padding-top: 36px;
+  }
+}
+
+/* On phones the label gets its own line, with the names in two even columns. */
+@media (max-width: 520px) {
+  .soon {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .soon strong {
+    grid-column: 1 / -1;
+  }
+
+  .soon span {
+    text-align: center;
   }
 }

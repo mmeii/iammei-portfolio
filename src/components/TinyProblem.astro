@@ -11,7 +11,7 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
       </span>
       <h2><label for="problem">What’s bugging you lately?</label></h2>
       <p>Got a tiny problem? I might build it.</p>
-      <textarea id="problem" name="problem" rows="3" maxlength="500" placeholder="My plants keep dying…" required></textarea>
+      <textarea id="problem" name="problem" rows="3" maxlength="500" placeholder="e.g. my plants keep dying…" required></textarea>
       <label class="sr-only" for="from">Name or email, optional</label>
       <input id="from" name="from" maxlength="100" autocomplete="off" placeholder="From: (optional)" />
       <!-- Left empty by people; see the note where it is checked. -->
@@ -23,7 +23,6 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
 
     <div class="jar">
       <h2>Idea jar</h2>
-      <p class="hint">Tap the jar, then vote for what I should build.</p>
       <div class="stand">
         <button type="button" id="draw" aria-label="Pull an idea from the jar">
           <svg viewBox="0 0 200 220" aria-hidden="true">
@@ -47,6 +46,9 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
             <path class="star" d="M100 70l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" />
           </svg>
         </button>
+      </div>
+      <div class="landing">
+        <p class="hint">Tap the jar, then vote for what I should build.</p>
         <div class="slip">
           <p class="idea" role="status"></p>
           <button type="button" class="vote" hidden><Fragment set:html={THUMBS_UP} /><span></span></button>
