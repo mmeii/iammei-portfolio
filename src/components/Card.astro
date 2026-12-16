@@ -21,6 +21,7 @@ const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', y
 <li class:list={['card', `card-${type}`, { 'card-featured': featured }]} style={`--order: ${Math.min(index, 8)}`}>
   <Heading>{linked ? <a class="card-link" href={`/cards/${card.id}`}>{title}</a> : title}</Heading>
   <Content />
+  {linked && <p class="card-more" aria-hidden="true">Read more →</p>}
   <p class="card-meta">
     <span class="card-type">{type}</span> · <time datetime={date.toISOString().slice(0, 10)}>{day}</time>
   </p>

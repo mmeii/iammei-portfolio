@@ -285,7 +285,15 @@ button.sticker {
   user-select: none;
 }
 
-button.sticker:active {
+@media (hover: hover) {
+  button.sticker:hover:enabled {
+    translate: 0 -2px;
+    box-shadow: 4px 5px 0 var(--accent);
+  }
+}
+
+button.sticker:active:enabled {
+  translate: 0;
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--accent);
 }
@@ -389,6 +397,7 @@ button.sticker:active {
   right: 16px;
   top: 50%;
   translate: 0 -50%;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
@@ -454,6 +463,7 @@ button.sticker:active {
 .ask {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 32px;
 }
 
@@ -479,12 +489,11 @@ button.sticker:active {
   rotate: -0.8deg;
 }
 
-/* Straightens like the cards, and stays that way while you write. */
+/* Straightens while you write. */
 .problem {
   transition: rotate 0.2s ease, translate 0.2s ease;
 }
 
-.problem:hover,
 .problem:focus-within {
   rotate: 0deg;
   translate: 0 -3px;
@@ -550,6 +559,7 @@ button.sticker:active {
 
 .problem textarea {
   height: 96px;
+  margin-top: 8px;
   resize: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='32'%3E%3Ccircle cx='2' cy='30' r='1.5' fill='%238a817b'/%3E%3C/svg%3E");
   background-attachment: local;
@@ -579,6 +589,21 @@ button.sticker:active {
   background: #fff;
   color: #1f1a17;
   rotate: 2deg;
+  transition: rotate 0.2s ease, translate 0.2s ease;
+}
+
+/* Straightens and lifts like the app tickets. */
+@media (hover: hover) {
+  .problem button:hover:enabled {
+    rotate: 0deg;
+    translate: 0 -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem button {
+    transition: none;
+  }
 }
 
 .problem .trap {
@@ -622,11 +647,21 @@ button.sticker:active {
   background: none;
   cursor: pointer;
   transform-origin: 50% 100%;
-  transition: scale 0.2s ease;
 }
 
-#draw:hover {
-  scale: 1.04;
+/* A small shake when pointed at. It moves the drawing, not the button, so it
+   doesn't get in the way of the bigger shake on a tap. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #draw:hover svg {
+    transform-origin: 50% 100%;
+    animation: jiggle 0.5s ease;
+  }
+}
+
+@keyframes jiggle {
+  20% { rotate: -2deg; }
+  45% { rotate: 1.5deg; }
+  70% { rotate: -1deg; }
 }
 
 .jar svg {
@@ -828,7 +863,8 @@ button.sticker:active {
   transform: rotate(-0.5deg);
 }
 
-.card:hover,
+/* Only clickable things move, so a card straightens only if it leads somewhere. */
+.card:has(.card-link):hover,
 .card:focus-within {
   transform: none;
 }
@@ -877,6 +913,12 @@ button.sticker:active {
   z-index: 1;
 }
 
+.card-more {
+  font-weight: 700;
+  text-decoration: underline 3px var(--accent);
+  text-underline-offset: 3px;
+}
+
 .card-meta {
   margin-top: auto !important;
   padding-top: 12px;
@@ -896,7 +938,6 @@ button.sticker:active {
 /* Now: a sticky note */
 .card-now {
   background: #ffdf8a;
-  min-height: 210px;
   transform: rotate(-0.5deg); /* wide cards show a tilt more */
 }
 
@@ -1087,14 +1128,6 @@ button.sticker:active {
 
   .filler-wide {
     grid-column: span 2;
-  }
-}
-
-/* Only where there are three columns, so these two share the first row. */
-@media (min-width: 956px) {
-  .card-featured,
-  .card-featured + .card {
-    align-self: stretch;
   }
 }
 
