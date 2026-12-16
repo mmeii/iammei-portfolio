@@ -2,52 +2,55 @@
 import { STAMPS, THUMBS_UP } from '../data/stickers';
 ---
 
-<section class="ask" aria-label="Ideas">
-  <form class="problem" id="problem-form" method="post" action="/api/problem">
-    <span class="stamp-spot" aria-hidden="true">
-      <span class="stamp" style={`background: ${STAMPS[0].color}`} set:html={STAMPS[0].drawing} />
-    </span>
-    <h2><label for="problem">What’s bugging you lately?</label></h2>
-    <p>Got a tiny problem? I might build it.</p>
-    <textarea id="problem" name="problem" rows="3" maxlength="500" placeholder="My plants keep dying…" required></textarea>
-    <label class="sr-only" for="from">Name or email, optional</label>
-    <input id="from" name="from" maxlength="100" autocomplete="off" placeholder="From: (optional)" />
-    <!-- Left empty by people; see the note where it is checked. -->
-    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button type="submit" class="sticker">Mail it</button>
-    <p class="ask-status" role="status"></p>
-    <p class="ask-small">Just between us. Every letter earns a stamp.</p>
-  </form>
+<section class="turn" aria-labelledby="turn-title">
+  <h2 id="turn-title" class="board-title">Your turn</h2>
+  <div class="ask">
+    <form class="problem" id="problem-form" method="post" action="/api/problem">
+      <span class="stamp-spot" aria-hidden="true">
+        <span class="stamp" style={`background: ${STAMPS[0].color}`} set:html={STAMPS[0].drawing} />
+      </span>
+      <h2><label for="problem">What’s bugging you lately?</label></h2>
+      <p>Got a tiny problem? I might build it.</p>
+      <textarea id="problem" name="problem" rows="3" maxlength="500" placeholder="My plants keep dying…" required></textarea>
+      <label class="sr-only" for="from">Name or email, optional</label>
+      <input id="from" name="from" maxlength="100" autocomplete="off" placeholder="From: (optional)" />
+      <!-- Left empty by people; see the note where it is checked. -->
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit" class="sticker">Mail it</button>
+      <p class="ask-status" role="status"></p>
+      <p class="ask-small">Just between us. Every letter earns a stamp.</p>
+    </form>
 
-  <div class="jar">
-    <h2>Idea jar</h2>
-    <p class="hint">Tap the jar, then vote for what I should build.</p>
-    <div class="stand">
-      <button type="button" id="draw" aria-label="Pull an idea from the jar">
-        <svg viewBox="0 0 200 220" aria-hidden="true">
-          <path class="glass" d="M58 46h84v12c0 8 32 14 32 38v88q0 26-26 26H52q-26 0-26-26V96c0-24 32-30 32-38z"/>
-          <g class="slips" stroke="#1f1a17" stroke-width="2" stroke-linejoin="round">
-          <g transform="translate(34 181) rotate(-8 15 11)"><path fill="#ffd3e2" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(70 184) rotate(6 15 11)"><path fill="#ffdf8a" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(108 182) rotate(-5 15 11)"><path fill="#d9d2ff" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(136 178) rotate(14 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(46 162) rotate(16 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(86 163) rotate(-14 15 11)"><path fill="#ffd5ce" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(122 160) rotate(9 15 11)"><path fill="#ffdf8a" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(36 142) rotate(-20 15 11)"><path fill="#d9d2ff" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(68 144) rotate(7 15 11)"><path fill="#ffd3e2" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          <g transform="translate(106 141) rotate(-8 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
-          </g>
-          <path class="shine" d="M41 100v66"/>
-          <rect class="lid" x="50" y="22" width="100" height="26" rx="8"/>
-          <path class="twine" d="M58 58h84M142 58l14 17M142 58l3 22"/>
-          <rect class="tag" x="62" y="66" width="76" height="28" rx="6" transform="rotate(-3 100 80)"/>
-          <path class="star" d="M100 70l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" />
-        </svg>
-      </button>
-      <div class="slip">
-        <p class="idea" role="status"></p>
-        <button type="button" class="vote" hidden><Fragment set:html={THUMBS_UP} /><span></span></button>
+    <div class="jar">
+      <h2>Idea jar</h2>
+      <p class="hint">Tap the jar, then vote for what I should build.</p>
+      <div class="stand">
+        <button type="button" id="draw" aria-label="Pull an idea from the jar">
+          <svg viewBox="0 0 200 220" aria-hidden="true">
+            <path class="glass" d="M58 46h84v12c0 8 32 14 32 38v88q0 26-26 26H52q-26 0-26-26V96c0-24 32-30 32-38z"/>
+            <g class="slips" stroke="#1f1a17" stroke-width="2" stroke-linejoin="round">
+            <g transform="translate(34 181) rotate(-8 15 11)"><path fill="#ffd3e2" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(70 184) rotate(6 15 11)"><path fill="#ffdf8a" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(108 182) rotate(-5 15 11)"><path fill="#d9d2ff" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(136 178) rotate(14 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(46 162) rotate(16 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(86 163) rotate(-14 15 11)"><path fill="#ffd5ce" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(122 160) rotate(9 15 11)"><path fill="#ffdf8a" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(36 142) rotate(-20 15 11)"><path fill="#d9d2ff" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(68 144) rotate(7 15 11)"><path fill="#ffd3e2" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            <g transform="translate(106 141) rotate(-8 15 11)"><path fill="#cdeccf" d="M0 0h22l8 8v14H0z"/><path fill="#fff" d="M22 0v8h8z"/></g>
+            </g>
+            <path class="shine" d="M41 100v66"/>
+            <rect class="lid" x="50" y="22" width="100" height="26" rx="8"/>
+            <path class="twine" d="M58 58h84M142 58l14 17M142 58l3 22"/>
+            <rect class="tag" x="62" y="66" width="76" height="28" rx="6" transform="rotate(-3 100 80)"/>
+            <path class="star" d="M100 70l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" />
+          </svg>
+        </button>
+        <div class="slip">
+          <p class="idea" role="status"></p>
+          <button type="button" class="vote" hidden><Fragment set:html={THUMBS_UP} /><span></span></button>
+        </div>
       </div>
     </div>
   </div>

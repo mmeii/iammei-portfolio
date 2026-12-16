@@ -464,13 +464,16 @@ button.sticker:active {
   }
 }
 
+.turn {
+  margin-top: 64px;
+}
+
 /* The tiny problem box is an airmail postcard. The idea jar stands on a shelf beside it. */
 .ask {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   align-items: start;
   gap: 40px;
-  margin-top: 72px;
 }
 
 /* Paper stays light in both themes, like the cards. */
@@ -616,7 +619,7 @@ button.sticker:active {
 /* The wooden shelf holds still while the jar on it shakes. */
 .stand {
   position: relative;
-  margin-bottom: 104px; /* where the slip lands */
+  margin-bottom: 128px; /* where the slip lands */
   width: min(300px, 100%);
   border-bottom: 12px solid #b5763f;
   border-radius: 6px;
@@ -687,11 +690,11 @@ button.sticker:active {
    through it to the jar, except on the thumbs-up. */
 .slip {
   position: absolute;
-  top: calc(100% + 2px);
+  top: calc(100% + 30px); /* below the shelf, with room for the thumbs-up */
   left: 0;
   right: 0;
   width: fit-content;
-  max-width: 90%;
+  max-width: 100%;
   margin: 0 auto;
   visibility: hidden;
   pointer-events: none;
