@@ -29,5 +29,5 @@ const drawings: Record<string, string> = { ...STICKERS, ...APP_ICONS };
       </li>
     ))}
   </ul>
-  {COMING_SOON.length > 0 && <p class="soon"><strong>Coming for 2027:</strong> {COMING_SOON.join(' · ')}</p>}
+  {COMING_SOON.length > 0 && <p class="soon"><strong>Coming for 2027:</strong> {COMING_SOON.map((name) => <span>{name}</span>)}</p>}
 </section>

@@ -21,6 +21,7 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
 
   <div class="jar">
     <h2>Idea jar</h2>
+    <p class="hint">Tap the jar, then vote for what I should build.</p>
     <div class="stand">
       <button type="button" id="draw" aria-label="Pull an idea from the jar">
         <svg viewBox="0 0 200 220" aria-hidden="true">
@@ -44,10 +45,8 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
           <path class="star" d="M100 70l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" />
         </svg>
       </button>
-    </div>
-    <div class="slip-space">
       <div class="slip">
-        <p class="idea" role="status">Give it a tap and see what falls out.</p>
+        <p class="idea" role="status"></p>
         <button type="button" class="vote" hidden><Fragment set:html={THUMBS_UP} /><span></span></button>
       </div>
     </div>
@@ -120,9 +119,14 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
     }
   };
 
+  let lean = 1;
   draw.addEventListener('click', () => {
     if (!reduceMotion.matches) rattle();
     idea.textContent = IDEAS[nextIdea()];
+    // Each slip lands its own way: a new tilt, to the other side from the last one.
+    lean = -lean;
+    (slip as HTMLElement).style.setProperty('--tilt', `${lean * random(1.5, 4)}deg`);
+    (slip as HTMLElement).style.setProperty('--shift', `${lean * random(0, 14)}px`);
     showVotes(idea.textContent);
     // Start the shake and the slip again, even if the last ones are still going.
     for (const element of [draw, slip]) {

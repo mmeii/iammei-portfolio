@@ -26,7 +26,6 @@ const gap = (columns: number) => (columns - (cells % columns)) % columns;
 
   <main>
     {apps.length > 0 && <Shelf apps={apps} />}
-    <TinyProblem />
 
     <h2 class="board-title">Pinned up</h2>
     <ul class="board">
@@ -37,6 +36,8 @@ const gap = (columns: number) => (columns - (cells % columns)) % columns;
         <p>Next card is still brewing…</p>
       </li>
     </ul>
+
+    <TinyProblem />
   </main>
 
   <Footer />
