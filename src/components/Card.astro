@@ -5,16 +5,18 @@ interface Props {
   card: CollectionEntry<'cards'>;
   featured?: boolean;
   index?: number;
+  single?: boolean; // on its own page
 }
 
-const { card, featured = false, index = 0 } = Astro.props;
+const { card, featured = false, index = 0, single = false } = Astro.props;
+const Heading = single ? 'h1' : 'h2';
 const { title, type, date } = card.data;
 const { Content } = await render(card);
 const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <li class:list={['card', `card-${type}`, { 'card-featured': featured }]} style={`--order: ${Math.min(index, 8)}`}>
-  <h2>{title}</h2>
+  <Heading>{single ? title : <a class="card-link" href={`/cards/${card.id}`}>{title}</a>}</Heading>
   <Content />
   <p class="card-meta">
     <span class="card-type">{type}</span> · <time datetime={date.toISOString().slice(0, 10)}>{day}</time>

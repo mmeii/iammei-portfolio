@@ -1,8 +1,12 @@
 ---
 import '../styles/global.css';
 
-const { title = "Mei's corner of the internet", noindex = false } = Astro.props;
-const description = "Mei's corner of the internet: notes, experiments and finds.";
+const {
+  title = "Mei's corner of the internet",
+  shareTitle = "Hi, I'm Mei",
+  description = "Mei's corner of the internet: notes, experiments and finds.",
+  noindex = false,
+} = Astro.props;
 // One address per page, whichever host or protocol it was reached on. Error pages get none.
 const canonical = noindex ? null : new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -18,8 +22,8 @@ const canonical = noindex ? null : new URL(Astro.url.pathname, Astro.site).href;
 
     <!-- Preview card shown when the site is shared in a chat or post. -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://iammei.com/" />
-    <meta property="og:title" content="Hi, I'm Mei" />
+    <meta property="og:url" content={canonical ?? Astro.site?.href} />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://iammei.com/og.png" />
     <meta property="og:image:width" content="1200" />

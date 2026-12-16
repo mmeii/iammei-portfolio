@@ -281,6 +281,26 @@ button.sticker:active {
   margin: 0;
 }
 
+.card h1 {
+  font-size: 1.8rem;
+}
+
+/* The title's link covers the whole card; links in the words stay on top of it. */
+.card-link {
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card p a {
+  position: relative;
+  z-index: 1;
+}
+
 .card-meta {
   margin-top: auto !important;
   padding-top: 12px;
@@ -325,6 +345,19 @@ button.sticker:active {
   background-size: 100% 28px;
 }
 
+/* A card on its own page */
+.single {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.single .board {
+  grid-template-columns: 1fr;
+  margin-top: 48px;
+}
+
+.card-note h1,
 .card-note h2 {
   line-height: 28px;
 }
