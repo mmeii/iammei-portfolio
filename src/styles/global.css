@@ -897,11 +897,13 @@ button.sticker:active {
 .card-now {
   background: #ffdf8a;
   min-height: 210px;
+  transform: rotate(-0.5deg); /* wide cards show a tilt more */
 }
 
-/* A strip of tape, for the featured card, the note and the photo */
+/* A strip of tape on every card, each stuck on a little differently */
 .card-now::before,
 .card-note::before,
+.card-find::before,
 .card-photo::before {
   content: '';
   position: absolute;
@@ -911,6 +913,29 @@ button.sticker:active {
   height: 24px;
   background: rgba(250, 173, 21, 0.5);
   transform: rotate(-3deg);
+}
+
+/* Orange tape disappears on yellow paper, so this strip is tan masking tape. */
+.card-now::before {
+  left: 22%;
+  background: rgba(196, 150, 100, 0.48);
+  box-shadow: 0 1px 3px rgba(60, 40, 20, 0.14);
+}
+
+.card-note::before {
+  left: calc(50% - 26px);
+  transform: rotate(4deg);
+}
+
+.card-find::before {
+  left: 24px;
+  width: 72px;
+  transform: rotate(-9deg);
+}
+
+.card-photo::before {
+  left: calc(50% - 58px);
+  transform: rotate(-5deg);
 }
 
 /* Note: a lined pad, with one rule under the title and the rest starting where
