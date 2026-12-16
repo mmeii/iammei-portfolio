@@ -72,4 +72,4 @@ export const SAYINGS = [
 
 // 2027 apps still being built, named on the shelf's "coming soon" tile.
 // Delete each one as it goes live; an empty list hides the tile.
-export const COMING_SOON = ['In/Out list', 'Word of the Year', 'Savings tracker', 'Vision board', 'Year of the Goat'];
+export const COMING_SOON = ['Word of the Year', 'Savings tracker', 'Vision board', 'Year of the Goat'];
