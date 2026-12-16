@@ -6,12 +6,17 @@ import Header from '../components/Header.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import Layout from '../layouts/Layout.astro';
 import Shelf from '../components/Shelf.astro';
+import { STICKERS } from '../data/stickers';
 
 const cards = (await getCollection('cards')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const apps = cards.filter((card) => card.data.url);
 const notes = cards.filter((card) => !card.data.url);
 const featured = notes.find((card) => card.data.type === 'now');
 const board = featured ? [featured, ...notes.filter((card) => card !== featured)] : notes;
+
+// The featured card is two cells wide. Count the cells left over at each width.
+const cells = board.length + (featured ? 1 : 0);
+const gap = (columns: number) => (columns - (cells % columns)) % columns;
 ---
 
 <Layout>
@@ -24,6 +29,11 @@ const board = featured ? [featured, ...notes.filter((card) => card !== featured)
     <h2 class="board-title">Lately</h2>
     <ul class="board">
       {board.map((card, index) => <Card card={card} featured={card === featured} index={index} />)}
+      <!-- Fills the end of the last row, only where there is room left over. -->
+      <li class:list={['filler', { 'filler-2': gap(2), 'filler-3': gap(3), 'filler-wide': gap(3) === 2 }]} aria-hidden="true">
+        <Fragment set:html={STICKERS.longdog} />
+        <p>Next card is still brewing…</p>
+      </li>
     </ul>
   </main>
 

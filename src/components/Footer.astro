@@ -21,7 +21,7 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const random = (min: number, max: number) => min + Math.random() * (max - min);
 
-  const AVATAR = 'https://github.com/mmeii.png?size=96';
+  const AVATAR = '/avatar.png';
   const pool = [AVATAR, ...Object.values(STICKERS)];
 
   // Fetch the avatar ahead of time so it doesn't pop in halfway through a burst.
@@ -44,7 +44,7 @@
 
     for (let i = 0; i < 18; i++) {
       const item = stickers[i % stickers.length];
-      const sticker = document.createElement(item.startsWith('https') ? 'img' : 'span');
+      const sticker = document.createElement(item === AVATAR ? 'img' : 'span');
       if (sticker instanceof HTMLImageElement) {
         sticker.src = item;
         sticker.alt = '';
