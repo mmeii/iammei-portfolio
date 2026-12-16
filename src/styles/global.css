@@ -113,6 +113,7 @@ img {
 .avatar {
   position: relative;
   flex: none;
+  touch-action: manipulation; /* quick taps don't zoom */
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -274,6 +275,11 @@ img {
   .bubble {
     padding: 8px 12px;
     font-size: 0.95rem;
+  }
+
+  /* Kept inside the screen: poking past it widens the page and jolts the view. */
+  .pop {
+    right: -8px;
   }
 }
 
