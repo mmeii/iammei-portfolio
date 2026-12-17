@@ -1,13 +1,23 @@
-<div class="luck">
-  <div role="status">
-    <p id="day"></p>
-    <p id="wish"></p>
+<section class="luckbox" aria-labelledby="luck-title">
+  <h2 id="luck-title" class="board-title">A little luck</h2>
+  <div class="luck">
+    <div class="luck-controls">
+      <p class="luck-hint">Today’s wish first, then as many more as you like.</p>
+      <div class="luck-buttons">
+        <button type="button" class="sticker" id="luck">Press for a little luck</button>
+        <button type="button" class="sticker" id="share" hidden>Share</button>
+      </div>
+    </div>
+    <!-- The wish is just big type on the page, like the headings: nothing boxed or drawn around it. -->
+    <div class="fortune" role="status">
+      <p class="slot" aria-hidden="true">What will today’s wish be?</p>
+      <div class="fortune-slip" id="slip" hidden>
+        <p id="day"></p>
+        <p><span id="wish"></span></p>
+      </div>
+    </div>
   </div>
-  <div class="luck-buttons">
-    <button type="button" class="sticker" id="luck">Press for a little luck</button>
-    <button type="button" class="sticker" id="share" hidden>Share</button>
-  </div>
-</div>
+</section>
 
 <script>
   import { GOLDEN_WISHES, WISHES } from '../data/constants';
@@ -18,6 +28,8 @@
   const wish = document.getElementById('wish')!;
   const nextWish = deck('wishes', WISHES.length);
   const day = document.getElementById('day')!;
+  const slip = document.getElementById('slip')!;
+  const slot = document.querySelector<HTMLElement>('.slot')!;
   const share = document.getElementById('share')!;
   // The first press after the page loads gives the day's wish.
   let first = true;
@@ -117,6 +129,24 @@
     }
   };
 
+  // The footer's "press the luck button again" takes you there and presses it for you.
+  document.querySelector('footer a[href="#luck"]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    const { top, bottom } = button.getBoundingClientRect();
+    const visible = top >= 0 && bottom <= innerHeight;
+    if (visible) return button.click();
+    button.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    // Wait for the scroll to land, or the stickers would burst out of sight.
+    let pressed = false;
+    const press = () => {
+      if (pressed) return;
+      pressed = true;
+      button.click();
+    };
+    addEventListener('scrollend', press, { once: true });
+    setTimeout(press, 1200);
+  });
+
   button.addEventListener('click', () => {
     const now = new Date();
     const today = wishOfTheDay(now);
@@ -135,7 +165,13 @@
       wish.textContent = WISHES[index];
       day.textContent = '';
     }
-    wish.classList.toggle('golden', golden);
+    slip.classList.toggle('golden', golden);
+    // The new wish rises into place.
+    slot.hidden = true;
+    slip.hidden = false;
+    if (!reduceMotion.matches) {
+      slip.animate({ opacity: [0, 1], translate: ['0 14px', '0 0'] }, { duration: 400, easing: 'ease-out' });
+    }
     share.hidden = !first;
     first = false;
     button.textContent = 'A little more luck';

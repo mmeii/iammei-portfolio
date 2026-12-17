@@ -27,6 +27,7 @@ import { SAYINGS } from '../data/constants';
       </div>
     </div>
   </div>
+  <a class="play" href="#shelf-title">Play with them <span aria-hidden="true">↓</span></a>
 </header>
 
 <script>
@@ -38,6 +39,8 @@ import { SAYINGS } from '../data/constants';
 
   // The avatar talks: it wiggles, types a new line and shows a matching sticker.
   const avatar = document.getElementById('avatar')!;
+  // Only the face turns. The waving-hand badge holds still, so it never moves out from under the pointer.
+  const face = avatar.querySelector('img')!;
   const typed = document.getElementById('typed')!;
   const spoken = document.getElementById('spoken')!;
   const pop = document.getElementById('pop')!;
@@ -69,12 +72,13 @@ import { SAYINGS } from '../data/constants';
       if (length >= text.length) clearInterval(typing);
     }, 24);
 
-    avatar.animate({ rotate: ['0deg', '-10deg', '8deg', '-4deg', '0deg'] }, { duration: 450 });
+    face.animate({ rotate: ['0deg', '-10deg', '8deg', '-4deg', '0deg'] }, { duration: 450 });
     pop.animate({ scale: ['0', '1.25', '1'], rotate: ['-30deg', '18deg', '10deg'] }, { duration: 400, easing: 'ease-out' });
   };
 
+  // Pointing at the avatar speaks once; the bubble has to go before it speaks again.
   avatar.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') speak();
+    if (event.pointerType === 'mouse' && !bubble.classList.contains('said')) speak();
   });
   avatar.addEventListener('click', speak);
   bubble.addEventListener('click', speak);

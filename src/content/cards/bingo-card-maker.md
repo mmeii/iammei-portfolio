@@ -4,7 +4,7 @@ type: toy
 date: 2026-12-16
 url: https://bingo.iammei.com/
 icon: bingo
-color: '#ffd3e2'
+color: '#bfe8d2'
 blurb: Turn your goals into a card.
-tag: '2027'
+tag: 'for 2027'
 ---

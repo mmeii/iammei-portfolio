@@ -6,5 +6,5 @@ url: https://insandouts.iammei.com/
 icon: inout
 color: '#d9d2ff'
 blurb: What are your ins and outs?
-tag: '2027'
+tag: 'for 2027'
 ---
