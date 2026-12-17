@@ -444,7 +444,7 @@ button.sticker:active:enabled {
   align-items: center;
   gap: 8px;
   margin: 20px 0 0;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
@@ -560,7 +560,7 @@ button.sticker:active:enabled {
   border-radius: 0;
   background: transparent;
   color: inherit;
-  font: 700 1.05rem/32px 'DM Sans', system-ui, sans-serif;
+  font: 400 1.05rem/32px 'DM Sans', system-ui, sans-serif;
 }
 
 .problem textarea {
@@ -577,7 +577,6 @@ button.sticker:active:enabled {
 
 .problem ::placeholder {
   color: #6b5f57;
-  font-weight: 400;
 }
 
 .problem :focus-visible {
@@ -948,6 +947,11 @@ button.sticker:active:enabled {
   font-weight: 700;
   text-decoration: underline 3px var(--accent);
   text-underline-offset: 3px;
+}
+
+/* The same small size as the date under it. */
+.card small {
+  font-size: 0.85rem;
 }
 
 .card-meta {
