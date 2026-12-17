@@ -1,4 +1,5 @@
 ---
+import Luck from './Luck.astro';
 import { STAMPS, THUMBS_UP } from '../data/stickers';
 ---
 
@@ -21,6 +22,7 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
       <p class="ask-small">Just between us. Every letter earns a stamp.</p>
     </form>
 
+    <div class="side">
     <div class="jar">
       <h2>Idea jar</h2>
       <div class="stand">
@@ -65,6 +67,8 @@ import { STAMPS, THUMBS_UP } from '../data/stickers';
           <button type="button" class="vote" hidden><Fragment set:html={THUMBS_UP} /><span></span></button>
         </div>
       </div>
+    </div>
+    <Luck />
     </div>
   </div>
 </section>
