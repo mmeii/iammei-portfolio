@@ -73,7 +73,7 @@ export const APP_ICONS = {
     '<path d="M12 14l2 13M19 26l-2-13 8 11-2-13" fill="none" stroke="#1f1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#1f1a17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(6 28 34)"><ellipse cx="21.5" cy="34" rx="3.2" ry="5"/><path d="M27.5 29v7a3 3 0 0 0 6 0v-7M36 29h6M39 29v10"/></g>',
   ),
   word: art(
-    '<rect x="8" y="4" width="32" height="40" rx="5" fill="#fff6dd" transform="rotate(-4 24 24)"/>',
+    '<rect x="8" y="4" width="32" height="40" rx="5" fill="#fff" transform="rotate(-4 24 24)"/>',
     '<g transform="rotate(-4 24 24)"><rect x="8" y="4" width="32" height="40" rx="5" fill="none" stroke="#1f1a17" stroke-width="2.5"/><path d="M24 11l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6-4.5-4.2 6.1-.8z" fill="#faad15"/><path d="M15 33h18M18 38h12" stroke="#1f1a17" stroke-width="2.5" stroke-linecap="round"/></g>',
   ),
   coffee: art(
