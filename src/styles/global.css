@@ -145,6 +145,27 @@ img {
   line-height: 1;
 }
 
+.wave svg {
+  width: 88%;
+  overflow: visible;
+}
+
+.wave .hand,
+.wave .hand-lines {
+  stroke: #1f1a17;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wave .hand {
+  fill: #faad15;
+}
+
+.wave .hand-lines {
+  fill: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .wave {
     transform-origin: 70% 80%;
@@ -1184,6 +1205,13 @@ footer nav {
 /* Tall enough to tap comfortably. */
 footer nav a {
   padding-block: 8px;
+}
+
+.credit {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .luck {
