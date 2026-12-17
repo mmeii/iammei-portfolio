@@ -72,6 +72,10 @@ export const APP_ICONS = {
     '<path d="M4 9l27-4 4 25-27 4z" fill="#d8efc4"/><path d="M17 20l27 3-3 25-27-3z" fill="#ffcbd8"/>',
     '<path d="M12 14l2 13M19 26l-2-13 8 11-2-13" fill="none" stroke="#1f1a17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#1f1a17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(6 28 34)"><ellipse cx="21.5" cy="34" rx="3.2" ry="5"/><path d="M27.5 29v7a3 3 0 0 0 6 0v-7M36 29h6M39 29v10"/></g>',
   ),
+  word: art(
+    '<rect x="8" y="4" width="32" height="40" rx="5" fill="#fff6dd" transform="rotate(-4 24 24)"/>',
+    '<g transform="rotate(-4 24 24)"><rect x="8" y="4" width="32" height="40" rx="5" fill="none" stroke="#1f1a17" stroke-width="2.5"/><path d="M24 11l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6-4.5-4.2 6.1-.8z" fill="#faad15"/><path d="M15 33h18M18 38h12" stroke="#1f1a17" stroke-width="2.5" stroke-linecap="round"/></g>',
+  ),
   coffee: art(
     '<path d="M33 22h4a7 7 0 0 1 0 14h-4v-5h3a2.5 2.5 0 0 0 0-4h-3z" fill="#fff"/><path d="M8 18h28v14a12 12 0 0 1-12 12h-4A12 12 0 0 1 8 32z" fill="#fff"/>',
     '<ellipse cx="22" cy="19" rx="12" ry="3" fill="#6b3f24"/><path d="M17 12q-4-4 0-9M27 12q-4-4 0-9" fill="none" stroke="#6b3f24" stroke-width="2.5" stroke-linecap="round"/><path d="M16 29q2 2 4 0M25 29q2 2 4 0M20 34q2.5 2.5 5 0" fill="none" stroke="#1f1a17" stroke-width="2" stroke-linecap="round"/>',
